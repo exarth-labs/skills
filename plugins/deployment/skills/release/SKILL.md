@@ -1,0 +1,34 @@
+---
+name: release
+description: Ship a version the Git Flow way - version bump, changelog, PR to main, tag, merge back to development, deploy notes. Use when preparing a release or hotfix, tagging a version, writing deploy steps, or when a change adds env vars, server steps or one-time commands.
+---
+
+# Release
+
+Follow the project's `docs/git.md` and `docs/deployment.md` if they exist.
+
+## Steps
+
+1. **Check it is ready**: every PR for the version is merged into `development`, and each was reviewed (`pr-review`).
+2. **Release PR** `development → main` (or `release/x.y.z → main` when staging was frozen). On a release branch: only bug fixes, the version bump and the changelog, never a new feature.
+3. In that PR:
+   - Bump the version where the project keeps it (`__version__`, `package.json`, `pubspec.yaml`).
+   - Move the `Unreleased` lines of `CHANGELOG.md` under `## [x.y.z] - YYYY-MM-DD`.
+   - List the deploy steps in the PR body.
+4. **After the owner merges**: tag `main` (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+5. **Merge back** `main → development` the same day. This is the step people skip, and it is why fixed bugs come back. Sync PRs use a merge commit, not squash.
+6. Move the version folder to `docs/maintenance/archive/` and fill `3release.md`.
+
+Hotfix: `hotfix/<name>` from `main`, patch version bump, same steps 3 to 5.
+
+Never merge, tag, push to `main` or deploy without the owner's yes.
+
+## Deploy notes
+
+Any change with deploy impact (env var, settings, server package, nginx/systemd, migration, one-time command, data fix):
+
+- Say it plainly in the reply.
+- Write it in the PR body.
+- Add a checkbox under `## Pending for the next deploy` in `docs/deployment.md` with the version and issue. Remove it, or move it into the permanent guide, once it has run.
+- Migrations and data commands: say what they do to existing rows. One-time data fixes run as dry-run first, then `--apply`.
+- The team deploys by hand. Don't add CI/CD, GitHub Actions or Dependabot unless asked.

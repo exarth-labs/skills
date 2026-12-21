@@ -1,0 +1,7 @@
+{
+  "name": "exarth-testing",
+  "description": "Where tests live, what they cover and how much of the suite to run.",
+  "version": "1.0.0",
+  "author": { "name": "Exarth Labs" },
+  "license": "MIT"
+}

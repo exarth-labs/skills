@@ -1,0 +1,7 @@
+{
+  "name": "exarth-security",
+  "description": "Security checks for every change and rules for live systems with real data.",
+  "version": "1.0.0",
+  "author": { "name": "Exarth Labs" },
+  "license": "MIT"
+}
