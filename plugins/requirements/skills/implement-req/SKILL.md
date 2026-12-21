@@ -12,15 +12,15 @@ Requirements live in `.meetings/requirements/` at the project root. `.meetings/`
 1. **Read** `.meetings/requirements/REQ-012-*.md`, the project's agent instructions (`AGENTS.md`, `CLAUDE.md` or similar), and any meeting note in its `source:`.
 2. **Check it is ready.**
    - `status` must be `approved` or `in-progress`. If it is `proposed`, `done` or `dropped`, stop and say why.
-   - If `client_confirmed` is not `yes`, warn the user and ask whether to continue.
+   - If `client_confirmed` is not `yes`, stop and ask; continue only if the owner explicitly accepts the risk and you record it under `## History`.
    - If there is an unapproved `Proposed change` section, ask which version to build.
    - If acceptance criteria are missing, vague or not testable, ask. Do not guess.
 3. **Plan.** Read the related code, then tell the user the plan: files to change, approach, and which test covers each acceptance criterion. Wait for approval if the change is large or the project's instructions ask for it.
-4. **Build** on a new branch: the project's convention if it documents one, otherwise `feat/req-012-<slug>` from `development` (see `exarth-engineering:git-flow`). Never build on `main`, `development` or a release branch.
+4. **Build** on a new branch: the project's convention if it documents one; otherwise `feat/req-012-<slug>` from `development` (see `exarth-engineering:git-flow`). In a repo that does not use `development`, branch from `main`. Never build directly on `main`, `development` or a release branch unless the project's docs or the owner say to work directly on `main`.
 5. **Link it.**
    - Put `REQ-012` in a short comment at the main entry point of the feature (not on every line).
    - Name at least one test with the ID, e.g. `it("REQ-012 rejects expired invoices")` / `def test_req_012_rejects_expired_invoices()`.
    - Put `REQ-012` in the commit message and PR title.
 6. **Status.** Set the requirement's `status` to `in-progress` when you start and add a `## History` line. Do not set `done`; the lead does that after review.
-7. **Verify.** Run lint and the tests for the code you changed (not the whole suite), then `meetings status`.
+7. **Verify.** Run lint and the tests for the code you changed (not the whole suite), then `meetings status`; if the command is missing, tell the user how to install it (`uv tool install meetspec`, then `meetings install`) and continue without it.
 8. **Report**, short (evidence per `exarth-engineering:verify-done`): each acceptance criterion as met / not met with the test that proves it, test results as they actually came out, and anything left open. Commit only when the user says so.

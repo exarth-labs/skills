@@ -1,6 +1,6 @@
 ---
 name: engineering-rules
-description: The team's standing rules for every coding task - think before agreeing, ask instead of guessing, plan big work, stay in scope, and write the smallest complete change by climbing the reuse ladder before writing new code. Use on any feature, fix, refactor, review or multi-step task, whenever deciding how to approach work, and whenever code is about to be written, even if the user doesn't mention rules.
+description: The team's full standing rules for approaching a coding task - partner not yes-man, ask instead of guessing, read first, plan big work in slices, stay in scope, and write the smallest complete change by climbing the reuse ladder. Use when planning a multi-step or risky change, when an approach is debated or pushed back on, or when the always-on rules need the full rationale; small day-to-day edits follow the always-on rules.
 ---
 
 # Engineering rules
@@ -21,8 +21,9 @@ The goal: right the first time, secure, and so small and clean that a senior eng
 - Do only what was asked. Don't start the next item, even one already agreed.
 - Out-of-scope change needed (another app, a model or migration, a shared helper, design)? Stop and ask.
 - Problems spotted in passing go at the end of the reply: one line each, the three that matter most, details only if asked.
-- Always ask first: push, merge, deploy, live database, delete, anything sent to a client.
-- Checks are fine: the tests for the change, a compile, a lint, opening a page the user already runs. Builds, installs, deploys or starting servers as a self-chosen check are not: say one would help and let the user decide.
+- Always ask first: push, merge, deploy, live database, delete, schema changes, anything sent to a client.
+- Code we didn't write (client repos, take-home tasks, unknown packages): read it, never run or install it on the host (`exarth-engineering:untrusted-code`).
+- Checks are fine: the tests for the change, a compile, a lint, opening a page the user already runs. Don't start a build, install, deploy or server as a self-chosen check; say one would help and let the user decide.
 
 ## The smallest complete change
 
@@ -49,7 +50,7 @@ Stop at the first rung that fully works:
 ## Edits & honesty
 
 - Change files with the edit tools, never `sed` or scripts, so the user can read the diff. Name each file changed.
-- New logic with a branch, loop, parser, money or security gets a test (`exarth-testing:write-tests`).
+- Every change with logic ships with tests (`exarth-testing:write-tests`); a bug fix gets a test that failed before it.
 - "Done" means it runs, its checks pass, you reviewed your own diff, no open question is hidden. Prove it with `verify-done`.
 
 ## Talking

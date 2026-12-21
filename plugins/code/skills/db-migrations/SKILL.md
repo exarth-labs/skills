@@ -24,9 +24,11 @@ The live database has real rows and its own migration history. A migration that 
 | | New foreign key or CHECK on a big table |
 | | Unique constraint on existing data; data migrations |
 
+Safe here means low lock risk; every schema change still needs the owner's yes first (Team rules).
+
 ## Review a migration
 
-1. **Get the real SQL.** The SQL is the truth; the ORM operation can hide a drop-and-recreate.
+1. **Get the real SQL.** The SQL is the truth; the ORM operation can hide a drop-and-recreate. (`RunPython` data migrations produce no SQL in `sqlmigrate`; read the code and dry-run it.)
 
 | Tool | Show SQL |
 | --- | --- |
@@ -54,7 +56,12 @@ The live database has real rows and its own migration history. A migration that 
 | Any locking statement | Fail fast instead of queueing every query: PostgreSQL `SET lock_timeout`, MySQL `SET SESSION lock_wait_timeout` |
 | Data migration | Batches, a reverse step, and a dry run first |
 
-These patterns usually need a hand-written or split migration (Django: `SeparateDatabaseAndState` for drops; `db_default` on Django 5+ sets the default in the database, not only in Python). Explain it and let the owner decide.
+**Caveats that bite:**
+
+- `CREATE INDEX CONCURRENTLY` leaves an `INVALID` index if it fails (drop and retry, or `REINDEX INDEX CONCURRENTLY`); it does not support partitioned tables (build each partition concurrently, then create the partitioned index non-concurrently). MySQL online DDL still takes a brief metadata lock and can lag replicas; check for long-running transactions first.
+- PostgreSQL `SET NOT NULL` scans the table under an `ACCESS EXCLUSIVE` lock. To skip the scan, add a `CHECK (col IS NOT NULL)` as `NOT VALID`, validate it, then set `NOT NULL` (`django.contrib.postgres.operations`: `AddConstraintNotValid` in one migration, then `ValidateConstraint` in a separate migration; Django 4.0+, PostgreSQL only).
+
+These patterns usually need a hand-written or split migration. In Django: `SeparateDatabaseAndState` pairs a state operation with a different database operation (e.g. a concurrent index); `db_default` (Django 5+) sets a database-level default and `makemigrations` detects it. Explain the choice and let the owner decide.
 
 ## Tell the owner
 

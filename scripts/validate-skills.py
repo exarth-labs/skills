@@ -12,7 +12,7 @@ errors = []
 
 
 def tokens(text):
-    return round(len(text) / 4)  # rough estimate: ~4 characters per token
+    return round(len(text) / 4)  # rough estimate, ~4 characters per token; real tokenizers differ
 
 
 market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
@@ -52,11 +52,18 @@ for (pname, sname), text in skills.items():
         if (ref_plugin, ref_skill) not in skills:
             errors.append(f"{pname}:{sname}: dead reference {ref_plugin}:{ref_skill}")
 
+for path in ROOT.rglob("*"):
+    if path.is_file() and path.suffix in {".md", ".json"} and ".git" not in path.parts:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for old in ("django-backend", "django-migrations"):
+            if old in text:
+                errors.append(f"{path.relative_to(ROOT)}: stale name '{old}'")
+
 rules = ROOT / "plugins/engineering/rules.md"
 print(f"plugins {len(plugins)}, skills {len(skills)}")
-print(f"always-on rules.md ~{tokens(rules.read_text())} tokens")
-print(f"all descriptions ~{desc_tokens} tokens")
-print(f"one loaded skill ~{min(body_tokens.values())}-{max(body_tokens.values())} tokens")
+print(f"always-on rules.md ~{tokens(rules.read_text())} tokens (rough, ~4 chars/token)")
+print(f"all descriptions ~{desc_tokens} tokens (rough)")
+print(f"one loaded skill ~{min(body_tokens.values())}-{max(body_tokens.values())} tokens (rough)")
 for e in errors:
     print("ERROR", e)
 sys.exit(1 if errors else 0)

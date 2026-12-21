@@ -50,8 +50,8 @@ flowchart LR
 
 Two layers:
 
-1. **Always on.** `exarth-engineering` adds about 370 tokens of core rules at the start of every session (a `SessionStart` hook that only prints `rules.md`): the diff matches the ask, reuse before writing, never cut security, evidence before "done".
-2. **On demand.** Every skill is a short checklist (under ~80 lines). Only its one-line description sits in context; the body, and a stack note like `backend/references/laravel.md`, loads only when the task needs it.
+1. **Always on.** `exarth-engineering` adds about 390 tokens of core rules at the start of every session (a `SessionStart` hook that only prints `rules.md`): the diff matches the ask, reuse before writing, never cut security, evidence before "done".
+2. **On demand.** Every skill is a short checklist (under ~80 lines). Only its one-line description sits in context; the body, and a stack note like `plugins/code/skills/backend/references/laravel.md`, loads only when the task needs it.
 
 A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a skill.
 
@@ -82,7 +82,7 @@ A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a sk
 
 `exarth-engineering` belongs in every project. Add the others the same way when a task needs them, and turn them off in `/plugin` when it's done.
 
-`process-meeting`, `implement-req` and `req-check` use a `.meetings/` folder and the `meetings` CLI: `uv tool install meetspec`.
+`process-meeting`, `implement-req` and `req-check` use the `meetings` CLI and a `.meetings/` folder: `uv tool install meetspec` once, then `meetings install` in each project. `meetings install` creates `.meetings/`, the templates and its own copies of these three skills under `.claude/skills/`; if you enable `exarth-requirements`, use the plugin's copies and remove those three `.claude/skills/` copies to avoid two entries for the same skill.
 
 Skills point to each other across plugins (`exarth-security:security-check`); a pointer to a plugin you haven't installed is just a hint, so install the ones your work touches.
 
@@ -105,12 +105,12 @@ Skills trigger on their own from what you ask ("this page is slow", "review PR 4
 
 ## Where they come from
 
-Our own rules, learned on live client systems with real data, then compared skill by skill with the most-used public skill sets (obra/superpowers, mattpocock/skills, addyosmani/agent-skills, anthropics/skills, vintasoftware/django-ai-plugins, DietrichGebert/ponytail). Where theirs were better we adopted the idea and rewrote it our way; where ours were stronger we kept ours. What was read in full and what was only skimmed, and every decision: [`docs/comparison.md`](docs/comparison.md). Credits: [`NOTICE`](NOTICE).
+Our own rules, learned on live client systems with real data, then compared skill by skill with the most-used public skill sets (obra/superpowers, mattpocock/skills, addyosmani/agent-skills, anthropics/skills, vintasoftware/django-ai-plugins, DietrichGebert/ponytail). Where theirs were better we adopted the idea and rewrote it our way; where ours were stronger we kept ours. What was read in full and what was only skimmed, and the decisions: [`docs/comparison.md`](docs/comparison.md). Credits: [`NOTICE`](NOTICE).
 
 ## FAQ
 
 **Does it save tokens?**
-Not proven yet. Fixed cost: ~370 tokens of always-on rules, plus ~1,900 for all 27 skill descriptions if every plugin is on (turn off the ones you don't need). A loaded skill adds roughly 350 to 1,300 (`python3 scripts/validate-skills.py` prints the current numbers). The aim is fewer tokens through behaviour: the smallest diff, only the changed tests, no self-chosen builds, short replies. In a first single-run A/B on a test project, the diffs were as small as asked, but output tokens were higher with the skills than without. A repeated benchmark is still to come.
+Not proven yet. Rough fixed cost: ~390 tokens of always-on rules, plus ~1,900 for all 27 skill descriptions if every plugin is on (turn off the ones you don't need). A loaded skill adds roughly 350 to 1,350; the full `engineering-rules` skill (~1,350) loads on planning and larger changes. (`python3 scripts/validate-skills.py` prints these rough estimates, about 4 characters per token; a real tokenizer is close: usually a little lower for rules and descriptions, sometimes slightly higher on short skills.) The aim is fewer tokens through behaviour: the smallest diff, only the changed tests, no self-chosen builds, short replies. In a first single-run A/B on a test project, the diffs were as small as asked, but output tokens were higher with the skills than without. A repeated benchmark is still to come.
 
 **Is it only for Django?**
 No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI/Flask, Laravel, Rails and Node (Express, NestJS, Next.js) that load only for that stack; `db-migrations` covers Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex and Flyway.
@@ -119,7 +119,7 @@ No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI
 Write it in your `CLAUDE.md`, `AGENTS.md` or `docs/`. The project always wins.
 
 **Can I change a skill?**
-Yes. Edit it, run `python3 scripts/validate-skills.py` (needs PyYAML) and `claude plugin validate .`, then get it into `main` the way the maintainer says. Keep it short, and never put client names, real data or secrets in it. This repo is public.
+Yes. Edit it, run `python3 scripts/validate-skills.py` (needs PyYAML) and `claude plugin validate . --strict`, then get it into `main` the way [`docs/git.md`](docs/git.md) says. Keep it short, and never put client names, real data or secrets in it. This repo is public.
 
 ## Layout
 
@@ -131,6 +131,7 @@ plugins/<area>/skills/<skill>/references/*.md   stack notes, loaded on demand
 plugins/engineering/rules.md + hooks/hooks.json  always-on core rules
 scripts/validate-skills.py                        frontmatter, names, references, token sizes
 docs/comparison.md                                what was compared and adopted
+docs/git.md                                       how this repo takes changes
 NOTICE                                            credits for adapted MIT work
 ```
 

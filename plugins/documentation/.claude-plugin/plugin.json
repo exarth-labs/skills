@@ -1,7 +1,7 @@
 {
   "name": "exarth-documentation",
   "description": "The repo docs system and release reports.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Exarth Labs" },
   "license": "MIT"
 }

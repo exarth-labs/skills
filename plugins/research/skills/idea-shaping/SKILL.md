@@ -26,7 +26,7 @@ Give 5–8 short variations: simpler, opposite, for a different user, using what
 
 ## 4. One-pager
 
-Save in the repo (`docs/maintenance/future/` or `feat/`, see `exarth-documentation:docs-system`), plain English:
+Save in the repo (`docs/maintenance/future/` or `docs/maintenance/feat/`, see `exarth-documentation:docs-system`), plain English:
 
 ```
 # <Idea>
