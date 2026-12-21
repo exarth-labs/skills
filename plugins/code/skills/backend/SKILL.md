@@ -1,6 +1,6 @@
 ---
 name: backend
-description: How to write server-side code in any framework (Django, FastAPI, Flask, Laravel, Rails, Express, NestJS, Next.js API routes, Spring) - where code goes, thin handlers, reuse before writing, one rule in one place, authz on every query, fast queries, safe model changes. Use whenever writing or changing server code, even small changes: adding a field or column, a route, endpoint, controller, view, model, service, job, command, template or API.
+description: How to write server-side code in any framework (Django, FastAPI, Flask, Laravel, Rails, Express, NestJS, Next.js API routes, Spring) - where code goes, thin handlers, reuse before writing, one rule in one place, authz on every query, fast queries, safe model changes. Use whenever writing or changing server code, even small changes - adding a field or column, a route, endpoint, controller, view, model, service, job, command, template or API.
 ---
 
 # Backend
