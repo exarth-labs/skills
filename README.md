@@ -50,7 +50,7 @@ flowchart LR
 
 Two layers:
 
-1. **Always on.** `exarth-engineering` adds about 360 tokens of core rules at the start of every session (a `SessionStart` hook that only prints `rules.md`): the diff matches the ask, reuse before writing, never cut security, evidence before "done".
+1. **Always on.** `exarth-engineering` adds about 370 tokens of core rules at the start of every session (a `SessionStart` hook that only prints `rules.md`): the diff matches the ask, reuse before writing, never cut security, evidence before "done".
 2. **On demand.** Every skill is a short checklist (under ~80 lines). Only its one-line description sits in context; the body, and a stack note like `backend/references/laravel.md`, loads only when the task needs it.
 
 A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a skill.
@@ -84,7 +84,9 @@ A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a sk
 
 `process-meeting`, `implement-req` and `req-check` use a `.meetings/` folder and the `meetings` CLI: `uv tool install meetspec`.
 
-**Any other agent:** copy the `SKILL.md` files you want into the agent's skills or rules folder. They are plain markdown.
+Skills point to each other across plugins (`exarth-security:security-check`); a pointer to a plugin you haven't installed is just a hint, so install the ones your work touches.
+
+**Other agents:** the skills are written for Claude Code (its skill loading, hooks and tools). The text is plain markdown and the rules carry over, but you lose automatic loading, the always-on hook and the cross-references.
 
 ## Using it
 
@@ -103,12 +105,12 @@ Skills trigger on their own from what you ask ("this page is slow", "review PR 4
 
 ## Where they come from
 
-Our own rules, learned on live client systems with real data, then compared line by line with the most-used public skill sets (obra/superpowers, mattpocock/skills, addyosmani/agent-skills, anthropics/skills, vintasoftware/django-ai-plugins). Where theirs were better we adopted the idea and rewrote it our way; where ours were stronger we kept ours. Every decision: [`docs/comparison.md`](docs/comparison.md).
+Our own rules, learned on live client systems with real data, then compared skill by skill with the most-used public skill sets (obra/superpowers, mattpocock/skills, addyosmani/agent-skills, anthropics/skills, vintasoftware/django-ai-plugins, DietrichGebert/ponytail). Where theirs were better we adopted the idea and rewrote it our way; where ours were stronger we kept ours. What was read in full and what was only skimmed, and every decision: [`docs/comparison.md`](docs/comparison.md). Credits: [`NOTICE`](NOTICE).
 
 ## FAQ
 
 **Does it save tokens?**
-Fixed cost: ~360 tokens of always-on rules, plus ~1,900 for all 27 skill descriptions if every plugin is on (turn off the ones you don't need). A loaded skill adds roughly 400 to 900. The savings come from behaviour: the smallest diff, running only the changed tests, no self-chosen builds, short replies. Early spot checks in a test project matched the asked diff exactly (a one-line ask, a one-line change); a proper benchmark with repeated runs is still to come, so no headline numbers yet.
+Not proven yet. Fixed cost: ~370 tokens of always-on rules, plus ~1,900 for all 27 skill descriptions if every plugin is on (turn off the ones you don't need). A loaded skill adds roughly 350 to 1,300 (`python3 scripts/validate-skills.py` prints the current numbers). The aim is fewer tokens through behaviour: the smallest diff, only the changed tests, no self-chosen builds, short replies. In a first single-run A/B on a test project, the diffs were as small as asked, but output tokens were higher with the skills than without. A repeated benchmark is still to come.
 
 **Is it only for Django?**
 No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI/Flask, Laravel, Rails and Node (Express, NestJS, Next.js) that load only for that stack; `db-migrations` covers Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex and Flyway.
@@ -117,7 +119,7 @@ No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI
 Write it in your `CLAUDE.md`, `AGENTS.md` or `docs/`. The project always wins.
 
 **Can I change a skill?**
-Yes: branch, edit, PR into `main`. Keep it short, and never put client names, real data or secrets in it. This repo is public.
+Yes. Edit it, run `python3 scripts/validate-skills.py` (needs PyYAML) and `claude plugin validate .`, then get it into `main` the way the maintainer says. Keep it short, and never put client names, real data or secrets in it. This repo is public.
 
 ## Layout
 
@@ -127,7 +129,9 @@ plugins/<area>/.claude-plugin/plugin.json
 plugins/<area>/skills/<skill>/SKILL.md
 plugins/<area>/skills/<skill>/references/*.md   stack notes, loaded on demand
 plugins/engineering/rules.md + hooks/hooks.json  always-on core rules
-docs/comparison.md
+scripts/validate-skills.py                        frontmatter, names, references, token sizes
+docs/comparison.md                                what was compared and adopted
+NOTICE                                            credits for adapted MIT work
 ```
 
 ## License
