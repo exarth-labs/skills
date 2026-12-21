@@ -110,7 +110,7 @@ Our own rules, learned on live client systems with real data, then compared skil
 ## FAQ
 
 **Does it save tokens?**
-Not proven yet. Rough fixed cost: ~390 tokens of always-on rules, plus ~1,900 for all 27 skill descriptions if every plugin is on (turn off the ones you don't need). A loaded skill adds roughly 350 to 1,350; the full `engineering-rules` skill (~1,350) loads on planning and larger changes. (`python3 scripts/validate-skills.py` prints these rough estimates, about 4 characters per token; a real tokenizer is close: usually a little lower for rules and descriptions, sometimes slightly higher on short skills.) The aim is fewer tokens through behaviour: the smallest diff, only the changed tests, no self-chosen builds, short replies. In a first single-run A/B on a test project, the diffs were as small as asked, but output tokens were higher with the skills than without. A repeated benchmark is still to come.
+Not proven yet. Rough fixed cost: ~390 tokens of always-on rules plus ~1,900 for all 27 skill descriptions if every plugin is on; a loaded skill adds ~350–1,350, with the full `engineering-rules` (~1,350) loading on planning and larger changes (`python3 scripts/validate-skills.py` prints these rough, chars/4 estimates). The aim is fewer tokens through behaviour, not a smaller prompt. A first single-run A/B kept the diffs small but used more output tokens with the skills; a repeated benchmark is still to come.
 
 **Is it only for Django?**
 No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI/Flask, Laravel, Rails and Node (Express, NestJS, Next.js) that load only for that stack; `db-migrations` covers Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex and Flyway.

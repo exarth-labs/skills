@@ -24,7 +24,7 @@ Live systems hold real people's data and real money. A mistake there cannot be u
 
 1. Discuss what you plan to check with the user first.
 2. Every claim comes with proof: a non-personal record reference (e.g. row/order key) and only the field you read (masked where personal), and the code line that produced it. Never paste a full record or unmasked PII. Nothing from memory or assumption.
-3. Screenshots only where the user asked for them: cropped or masked so no personal data shows, saved in the local-data folder, never in git, reports, notes or chat.
+3. Take screenshots as you go, saved for the report. Crop or mask personal data before saving; keep them in the local-data folder, never in git, notes or chat.
 4. Write the report only after the user agrees with the findings.
 
 ## Changes that reach live
