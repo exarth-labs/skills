@@ -1,0 +1,7 @@
+{
+  "name": "exarth-engineering",
+  "description": "Working rules, Git Flow and untrusted-code safety. Turn on in every project.",
+  "version": "1.0.0",
+  "author": { "name": "Exarth Labs" },
+  "license": "MIT"
+}

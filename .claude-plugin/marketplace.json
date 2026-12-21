@@ -1,0 +1,57 @@
+{
+  "name": "exarth-skills",
+  "owner": {
+    "name": "Exarth Labs"
+  },
+  "metadata": {
+    "description": "How the Exarth team works: one plugin per area, turn on only what the task needs.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "exarth-engineering",
+      "source": "./plugins/engineering",
+      "description": "Working rules, Git Flow and untrusted-code safety. Turn on in every project."
+    },
+    {
+      "name": "exarth-research",
+      "source": "./plugins/research",
+      "description": "Evidence-first research and turning ideas into decisions."
+    },
+    {
+      "name": "exarth-requirements",
+      "source": "./plugins/requirements",
+      "description": "Client meetings to requirements, version packs, implementing and checking requirements, client-facing text."
+    },
+    {
+      "name": "exarth-documentation",
+      "source": "./plugins/documentation",
+      "description": "The repo docs system and release reports."
+    },
+    {
+      "name": "exarth-architecture",
+      "source": "./plugins/architecture",
+      "description": "Design notes before risky code, and diagrams that show the real mechanism."
+    },
+    {
+      "name": "exarth-code",
+      "source": "./plugins/code",
+      "description": "Django backend rules and frontend UI rules."
+    },
+    {
+      "name": "exarth-testing",
+      "source": "./plugins/testing",
+      "description": "Where tests live, what they cover and how much of the suite to run."
+    },
+    {
+      "name": "exarth-security",
+      "source": "./plugins/security",
+      "description": "Security checks for every change and rules for live systems with real data."
+    },
+    {
+      "name": "exarth-deployment",
+      "source": "./plugins/deployment",
+      "description": "Releases, deploy notes and reviewing a PR before it ships."
+    }
+  ]
+}
