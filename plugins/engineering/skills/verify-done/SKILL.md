@@ -23,7 +23,7 @@ If the project says to run tests only when asked, don't run them. Say "tests wri
 | Tests pass | Test output with 0 failures | An earlier run, "looks right" |
 | Bug fixed | The original repro now passes | The code changed |
 | Regression test works | It failed before the fix and passes after | It passes once |
-| Template works | Compiled or rendered | `manage.py check` |
+| Template works | Compiled or rendered | A config or lint check |
 | Page looks right | Seen in the browser next to the page it copies | Tests passed |
 | Requirement met | Each acceptance criterion checked one by one | All tests green |
 | Agent finished | The diff shows the change | The agent said so |

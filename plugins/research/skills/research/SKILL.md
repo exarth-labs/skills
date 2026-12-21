@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research a question, a tool, a vendor, a market or a new idea and bring back a decision with evidence. Use when asked to research, compare options, check whether something is true, explore an idea, or answer "what is the best X" - including ratings, prices and popularity.
+description: Research a question, a tool, a vendor, a market or a new idea and bring back a decision with evidence. Use when asked to research, compare options, check whether something is true, or answer "what is the best X" - including ratings, prices and popularity.
 ---
 
 # Research

@@ -12,7 +12,7 @@ description: Find the root cause of a bug, failing test, wrong number or slow pa
 This is most of the work. Get one command that goes red on *this* bug, in seconds, every time:
 
 1. A failing test at the level where the bug shows.
-2. A request script against the dev server, or a management command with a fixture file.
+2. A request script against the dev server, or a CLI/console command with a fixture file.
 3. A replay of the real input (the file, the payload), with personal data removed.
 4. Old version vs new version on the same input (`git bisect run` if it started between two commits).
 

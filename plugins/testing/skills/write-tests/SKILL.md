@@ -1,17 +1,17 @@
 ---
 name: write-tests
-description: Write and run tests the team way - tests in each app's tests/ package, covering happy path, edge cases, failure and permission, running only the tests for what changed. Use when adding tests for a change, fixing a bug, or asked to test or verify something.
+description: Write and run tests the team way in any stack (pytest/Django, PHPUnit/Pest, RSpec/Minitest, Jest/Vitest, Flutter) - in the project's test layout, covering happy path, edge, failure and permission, with independent expected values, running only the tests for what changed. Use when adding or changing code that needs tests, fixing a bug, or asked to write or run tests.
 ---
 
 # Tests
 
-Every change ships with tests. The project's `docs/commands.md` says how to run them.
+Every change with logic ships with tests. The project's `docs/commands.md` says how to run them.
 
 ## Where
 
-- Each app has a `tests/` package with `__init__.py`. Never loose `test_*.py` files in the app folder.
-- One test file per feature or module: `tests/test_<feature>.py`.
-- Name a test after the behaviour (and the REQ ID if there is one): `test_req_012_rejects_expired_invoice`.
+- Follow the layout the project already has. No convention yet: Django → a `tests/` package per app (never loose `test_*.py` in the app folder); pytest → `tests/` mirroring the package; Laravel → `tests/Feature`, `tests/Unit`; Rails → `test/` or `spec/`; JS/TS → `*.test.ts` beside the file or `__tests__/`; Flutter → `test/` mirroring `lib/`.
+- One test file per feature or module.
+- Name a test after the behaviour (and the REQ ID if there is one): `test_req_012_rejects_expired_invoice`, `it("REQ-012 rejects expired invoices")`.
 
 ## What to cover
 
@@ -44,6 +44,6 @@ Money and calculations: assert exact values from a worked example, not just "no 
 
 ## Other checks
 
-- Django templates: compile them (`get_template`) after changes; `manage.py check` does not.
+- Server-rendered templates: compile or render them after changes; a config check does not parse them.
 - UI changes: also look at the page in the browser (`exarth-code:frontend-ui`).
 - Break your own code first: try the input most likely to break it before handing it over.

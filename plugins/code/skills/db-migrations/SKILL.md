@@ -1,0 +1,61 @@
+---
+name: db-migrations
+description: Check that a schema change and its migration are safe for a live database with real data (PostgreSQL or MySQL) - locks, downtime, old code still running, effect on existing rows, rollback. Works for Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex, Flyway. Use whenever a task changes a model or schema, a migration was generated, or someone asks if a migration is safe for production.
+---
+
+# Database migrations on live data
+
+The live database has real rows and its own migration history. A migration that locks a busy table or rewrites rows can take the site down or lose data.
+
+## Team rules
+
+- Never hand-edit, squash, delete, rename or fake an **applied** migration. A mistake gets a new migration.
+- If the repo gitignores migrations (the server keeps its own), never commit them.
+- Schema changes need a yes first. Unless told otherwise, **the owner runs the migration**. You explain; they run.
+
+## Before the model change
+
+| Safe | Risky: ask first |
+| --- | --- |
+| New table | Drop a column or table |
+| New nullable column, or one with a DB-level default | New `NOT NULL` column without a DB default |
+| Index on a small table | Index on a big table (build it concurrently / online) |
+| | Rename a column or table |
+| | New foreign key or CHECK on a big table |
+| | Unique constraint on existing data; data migrations |
+
+## Review a migration
+
+1. **Get the real SQL.** The SQL is the truth; the ORM operation can hide a drop-and-recreate.
+
+| Tool | Show SQL |
+| --- | --- |
+| Django | `manage.py sqlmigrate <app> <number>` |
+| Alembic | `alembic upgrade <rev> --sql` |
+| Laravel | `php artisan migrate --pretend` |
+| Rails | read the migration; `strong_migrations` flags unsafe ones |
+| Prisma | the generated `migration.sql` |
+| TypeORM / Knex / Flyway | the generated or written SQL file |
+
+2. **For each statement ask:**
+   - **Lock:** does it lock a busy table for writes or reads (most `ALTER TABLE`, a plain `CREATE INDEX`)? How long, on how many rows?
+   - **Old code:** during deploy the old version still runs. Does it break if a column it reads is dropped or renamed?
+   - **Rows:** what happens to existing rows (backfill, default, deletion)? Can it be reversed?
+
+3. **Safe patterns:**
+
+| Need | Pattern |
+| --- | --- |
+| Index on a big table | PostgreSQL `CREATE INDEX CONCURRENTLY` (outside a transaction); MySQL online DDL (`ALGORITHM=INPLACE, LOCK=NONE`) |
+| FK or CHECK on a big table | PostgreSQL: add `NOT VALID`, then `VALIDATE CONSTRAINT` |
+| New required column | Add nullable (or with a DB default) → backfill in batches → set `NOT NULL` |
+| Unique on existing data | Add nullable → backfill unique values → build unique index concurrently → constrain |
+| Drop or rename | Two releases: stop using it in code, deploy, then drop |
+| Any locking statement | Set a `lock_timeout` first, so it fails fast instead of queueing every query |
+| Data migration | Batches, a reverse step, and a dry run first |
+
+Framework details (Django `AddIndexConcurrently`, `SeparateDatabaseAndState`, `db_default`) follow the same patterns; they usually need a hand-written migration, so explain it and let the owner decide.
+
+## Tell the owner
+
+One short block per migration: what it does, what happens to existing rows, the lock risk, the order to run things in. Then stop.

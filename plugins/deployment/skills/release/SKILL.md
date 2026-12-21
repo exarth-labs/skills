@@ -10,13 +10,13 @@ Follow the project's `docs/git.md` and `docs/deployment.md` if they exist.
 ## Steps
 
 1. **Check it is ready**: every PR for the version is merged into `development`, each was reviewed (`pr-review`), and:
-   - tests for the changed areas pass, `manage.py check --deploy` is clean, `pip-audit` / `npm audit` has no unhandled high findings;
+   - tests for the changed areas pass, the framework's production check is clean (e.g. Django `check --deploy`), the dependency audit has no unhandled high findings;
    - no debug code, stray `print` / `console.log`, or tagged debug logs;
    - every new env var, migration and one-time command is in the deploy notes;
    - the rollback is written down: which commit or tag to go back to, and whether the migrations can be reversed.
 2. **Release PR** `development → main` (or `release/x.y.z → main` when staging was frozen). On a release branch: only bug fixes, the version bump and the changelog, never a new feature.
 3. In that PR:
-   - Bump the version where the project keeps it (`__version__`, `package.json`, `pubspec.yaml`).
+   - Bump the version where the project keeps it (`__version__`, `pyproject.toml`, `package.json`, `composer.json`, `pubspec.yaml`).
    - Move the `Unreleased` lines of `CHANGELOG.md` under `## [x.y.z] - YYYY-MM-DD`.
    - List the deploy steps in the PR body.
 4. **After the owner merges**: tag `main` (`git tag vX.Y.Z && git push origin vX.Y.Z`).

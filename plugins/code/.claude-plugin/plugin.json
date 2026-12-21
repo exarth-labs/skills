@@ -1,7 +1,7 @@
 {
   "name": "exarth-code",
-  "description": "Django backend, migrations on live data, performance and frontend UI rules.",
-  "version": "1.1.0",
+  "description": "Backend for any framework (with Django, FastAPI, Laravel, Rails and Node notes), migrations on live data, performance and frontend UI.",
+  "version": "2.0.0",
   "author": { "name": "Exarth Labs" },
   "license": "MIT"
 }

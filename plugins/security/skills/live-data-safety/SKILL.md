@@ -11,7 +11,7 @@ Live systems hold real people's data and real money. A mistake there cannot be u
 
 - Read only. No save, edit, submit, delete, import or "Yes" on a confirm dialog, on any live app or client portal. That includes "Save as draft" and "Start".
 - Before clicking anything that could change state, ask.
-- No database writes, shell commands that change data, or management commands on live, unless the user asked for that exact action.
+- No database writes, shell or console commands that change data on live, unless the user asked for that exact action.
 - Never connect a local tool to the production database unless the user asks.
 
 ## Real data

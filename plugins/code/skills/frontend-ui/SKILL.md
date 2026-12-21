@@ -1,18 +1,19 @@
 ---
 name: frontend-ui
-description: Rules for UI work in existing products - copy the structure of an existing page, never change design unasked, preview site-wide style changes, check in the browser, keep web and PDF twins in sync. Use when building or changing any page, template, component, CSS or screen text.
+description: Rules for UI work in existing products, any stack (server templates, React, Vue, Next.js, Flutter) - copy the structure of an existing screen, reuse its components, never change design unasked, cover loading/empty/error states, check it running, keep web and PDF twins in sync. Use when building or changing any page, screen, template, component, style or screen text.
 ---
 
 # Frontend UI
 
 Design inconsistency is the first thing reviewers reject. The existing design is already agreed; the job is to match it, not improve it.
 
-## Building a page
+## Building a screen
 
-1. Open the closest existing page (a list, a detail, a form) and copy its structure: card, filter strip, table classes, spacing, pagination, empty state.
-2. Use the shared includes where they exist (pagination, filter bar, not-found, confirm modal), in the same place other pages put them.
-3. Reuse design tokens and classes from the CSS. No one-off inline styles.
-4. Use only the content you were given. Never invent copy.
+1. Open the closest existing screen (a list, a detail, a form) and copy its structure: card, filter strip, table, spacing, pagination, empty state.
+2. Use the shared pieces where they exist (template includes, React/Vue components, Flutter widgets: pagination, filter bar, not-found, confirm modal), in the same place other screens put them.
+3. Reuse design tokens, theme and classes. No one-off inline styles or magic numbers.
+4. State: keep it local; lift it only as far as needed; use the project's existing data-fetching and state library, never a second one.
+5. Use only the content you were given. Never invent copy.
 
 ## Don't change design unasked
 
