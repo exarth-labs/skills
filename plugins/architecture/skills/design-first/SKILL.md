@@ -26,6 +26,20 @@ Write it in the repo (`docs/maintenance/feat/YYYY-MM-DD_topic.md`, see `exarth-d
 6. **Options**: two or three, each with its trade-off, and one recommendation.
 7. **Open questions** for the owner, with our default for each.
 
+## Smaller decisions: a decision record
+
+Choosing a library, a service, hosting, or an approach that is expensive to reverse, without a full design note? Write a short record in the repo (follow its existing ADR folder and numbering if it has one):
+
+```
+# <Decision>  ·  Status: proposed | accepted | replaced by <link>  ·  <date>
+Context: what forces the choice.
+Decision: what we chose.
+Alternatives: each with why not.
+Consequences: what gets easier, what gets harder.
+```
+
+Never edit an accepted record to change the decision; write a new one that replaces it.
+
 ## Rules
 
 - No shortcuts or temporary paths for this kind of work. Solve every related case, so the topic does not come back.

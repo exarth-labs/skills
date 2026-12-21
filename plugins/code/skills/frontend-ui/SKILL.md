@@ -25,6 +25,14 @@ Design inconsistency is the first thing reviewers reject. The existing design is
 - Short labels. Follow the product's voice; if it writes `&` in UI text ("Sign-in & security"), use `&` on screen, never "and". Code and docs keep normal prose.
 - Money and numbers formatted the same way as the rest of the product (watch negatives like `$-38.26`).
 
+## States & access
+
+- Every screen has its loading, empty and error state, written in plain words that say what to do next.
+- Forms: each input has a label, errors sit next to the field, the submit button can't send twice.
+- Keyboard works: tab order, visible focus, modals trap and return focus, `Esc` closes.
+- Text contrast at least 4.5:1; never colour alone to show a status.
+- Long pages and tables: pagination or lazy loading, not everything at once.
+
 ## Twins
 
 When a screen has a twin (web report and its PDF template, an email and its preview), change both in the same task. Grep the twin for every string you changed.

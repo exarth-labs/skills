@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "How the Exarth team works: one plugin per area, turn on only what the task needs.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "exarth-engineering",
       "source": "./plugins/engineering",
-      "description": "Working rules, Git Flow and untrusted-code safety. Turn on in every project."
+      "description": "Working rules, evidence before done, Git Flow, handoffs and untrusted-code safety. Turn on in every project."
     },
     {
       "name": "exarth-research",
@@ -36,12 +36,12 @@
     {
       "name": "exarth-code",
       "source": "./plugins/code",
-      "description": "Django backend rules and frontend UI rules."
+      "description": "Django backend, migrations on live data, performance and frontend UI rules."
     },
     {
       "name": "exarth-testing",
       "source": "./plugins/testing",
-      "description": "Where tests live, what they cover and how much of the suite to run."
+      "description": "Writing tests, running only what changed, and finding the root cause of bugs."
     },
     {
       "name": "exarth-security",
@@ -51,7 +51,7 @@
     {
       "name": "exarth-deployment",
       "source": "./plugins/deployment",
-      "description": "Releases, deploy notes and reviewing a PR before it ships."
+      "description": "Releases, deploy notes, reviewing a PR before it ships and handling review feedback."
     }
   ]
 }

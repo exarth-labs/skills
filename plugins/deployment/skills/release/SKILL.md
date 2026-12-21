@@ -9,7 +9,11 @@ Follow the project's `docs/git.md` and `docs/deployment.md` if they exist.
 
 ## Steps
 
-1. **Check it is ready**: every PR for the version is merged into `development`, and each was reviewed (`pr-review`).
+1. **Check it is ready**: every PR for the version is merged into `development`, each was reviewed (`pr-review`), and:
+   - tests for the changed areas pass, `manage.py check --deploy` is clean, `pip-audit` / `npm audit` has no unhandled high findings;
+   - no debug code, stray `print` / `console.log`, or tagged debug logs;
+   - every new env var, migration and one-time command is in the deploy notes;
+   - the rollback is written down: which commit or tag to go back to, and whether the migrations can be reversed.
 2. **Release PR** `development → main` (or `release/x.y.z → main` when staging was frozen). On a release branch: only bug fixes, the version bump and the changelog, never a new feature.
 3. In that PR:
    - Bump the version where the project keeps it (`__version__`, `package.json`, `pubspec.yaml`).
@@ -17,7 +21,8 @@ Follow the project's `docs/git.md` and `docs/deployment.md` if they exist.
    - List the deploy steps in the PR body.
 4. **After the owner merges**: tag `main` (`git tag vX.Y.Z && git push origin vX.Y.Z`).
 5. **Merge back** `main → development` the same day. This is the step people skip, and it is why fixed bugs come back. Sync PRs use a merge commit, not squash.
-6. Move the version folder to `docs/maintenance/archive/` and fill `3release.md`.
+6. **After deploy**: open the key pages, run one main flow, and watch the error logs for the first hour. Errors clearly above normal → roll back first, debug after.
+7. Move the version folder to `docs/maintenance/archive/` and fill `3release.md`.
 
 Hotfix: `hotfix/<name>` from `main`, patch version bump, same steps 3 to 5.
 

@@ -24,7 +24,10 @@ Merging cleanly and passing tests is not a review. Read the logic.
 | Security & PII | Secrets, PII in logs or URLs, `csrf_exempt`, `mark_safe`, inline JS. |
 | Performance | N+1, unbounded queries, per-request file parsing. |
 | Design & UI | Matches existing pages? Design changed without being asked? Dead code left behind? |
-| Tests | Do they cover happy, edge, failure and permission? Would they fail if the fix were reverted? |
+| Structure | Logic in its own helper, or a new `if` bolted onto an unrelated flow? The same condition repeated in several places (a missing helper)? A refactor that only moves complexity around? Duplicate of an existing helper? |
+| Tests | Do they cover happy, edge, failure and permission? Would they fail if the fix were reverted? Is the expected value independent of the code? |
+
+Approve when the change clearly improves the code and does what the issue asks, even if it isn't perfect. Block on correctness, security, data safety and design drift, not on taste.
 
 ## 3. Verify claims
 

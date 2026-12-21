@@ -20,6 +20,10 @@ The project's `docs/developer.md` and `AGENTS.md` come first; read them before w
 
 **Search before you write.** Find the permission mixins (staff, superuser, staff-or-owner) and helpers the app already uses and follow the same idiom, e.g. `class X(StaffMixin, PermissionMixin, View)`. Study a sibling view first.
 
+**Thin views.** A view checks access, reads input through a form or serializer, calls a helper/service, and renders. Business rules live in helpers, services, model methods or managers, where tests and other views can reach them.
+
+**DRF.** `ModelSerializer` for validation, explicit `fields` (never `__all__` on models with private data), permission classes on every viewset, querysets scoped to the user, pagination on every list.
+
 ## Rules
 
 - **One source of truth:** statuses, tiers, roles are a `TextChoices`/enum/constant declared once. Never a bare string.
@@ -32,9 +36,7 @@ The project's `docs/developer.md` and `AGENTS.md` come first; read them before w
 ## Models & migrations
 
 - Only add: new tables, nullable fields. Renames, deletes, NOT NULL on filled columns, constraints or data migrations: ask first.
-- Never hand-edit, squash, delete or `--fake` an existing migration. A mistake gets a new migration.
-- When migrations are gitignored (the server keeps its own), never commit or `git add -f` them.
-- Unless the user says otherwise, **the user runs `makemigrations` and `migrate`**. Tell them which app, what the migration does, and what happens to existing rows. Then stop.
+- Never hand-edit or commit migrations; the owner runs them. Full rules and the safety review: `django-migrations`.
 
 ## Templates
 
@@ -44,4 +46,4 @@ The project's `docs/developer.md` and `AGENTS.md` come first; read them before w
 
 ## Performance work
 
-Baseline first: the user records Debug Toolbar numbers, you write them into the doc with a PostgreSQL estimate, then fix one phase, then the user re-measures and you fill the "after" table with real numbers only.
+Measured, one change at a time, keep or revert: `performance`.

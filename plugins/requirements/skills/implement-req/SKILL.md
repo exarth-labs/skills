@@ -23,4 +23,4 @@ Requirements live in `.meetings/requirements/` at the project root. `.meetings/`
    - Put `REQ-012` in the commit message and PR title.
 6. **Status.** Set the requirement's `status` to `in-progress` when you start and add a `## History` line. Do not set `done`; the lead does that after review.
 7. **Verify.** Run lint and the tests for the code you changed (not the whole suite), then `meetings status`.
-8. **Report**, short: each acceptance criterion as met / not met with the test that proves it, test results as they actually came out, and anything left open. Commit only when the user says so.
+8. **Report**, short (evidence per `exarth-engineering:verify-done`): each acceptance criterion as met / not met with the test that proves it, test results as they actually came out, and anything left open. Commit only when the user says so.
