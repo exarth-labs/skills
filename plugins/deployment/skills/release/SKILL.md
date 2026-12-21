@@ -5,7 +5,7 @@ description: Ship a version the Git Flow way - version bump, changelog, PR to ma
 
 # Release
 
-Follow the project's `docs/git.md` and `docs/deployment.md` if they exist.
+Follow the project's `docs/git.md` and `docs/deployment.md` if they exist. A repo with only `main` skips the `development` steps.
 
 ## Steps
 

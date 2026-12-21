@@ -34,7 +34,7 @@ PR:       #446
 
 ## 3. Rules
 
-- Nothing in `1notes.md` is reworded. Anything we decide, assume or rename goes in `2development.md`.
+- Nothing in `1notes.md` is reworded. Anything we decide, assume or rename goes in `2development.md`. The one exception: personal data (member names, IDs, amounts, addresses) is replaced with `[redacted]`, and the source link points to the original.
 - Attachments with real personal data never go in `files/` or git. They go in the repo's gitignored local-data folder, and the doc says where.
 - `2development.md` lists the items easy → hard, with an open-questions section at the end. Questions for the client follow `client-text`.
 - Code starts only after the owner agrees with `2development.md`.

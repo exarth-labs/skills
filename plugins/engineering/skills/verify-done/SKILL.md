@@ -10,7 +10,7 @@ A claim needs evidence produced in this session. No evidence, no claim.
 ## The gate
 
 1. **Which check proves it?** Name the command, test, page or file.
-2. **Run it fresh**, in full, or open it and look.
+2. **Run it fresh** (the tests covering the change, not the whole suite unless asked), or open the file or page and look.
 3. **Read the result**: exit code, counts, the actual output.
 4. **Say exactly what it shows**: "12 passed, 0 failed", not "should pass".
 

@@ -27,7 +27,7 @@ Merging cleanly and passing tests is not a review. Read the logic.
 | Structure | Logic in its own helper, or a new `if` bolted onto an unrelated flow? The same condition repeated in several places (a missing helper)? A refactor that only moves complexity around? Duplicate of an existing helper? |
 | Tests | Do they cover happy, edge, failure and permission? Would they fail if the fix were reverted? Is the expected value independent of the code? |
 
-Approve when the change clearly improves the code and does what the issue asks, even if it isn't perfect. Block on correctness, security, data safety and design drift, not on taste.
+Verdict "ready" when the change clearly improves the code and does what the issue asks, even if it isn't perfect. Block on correctness, security, data safety and design drift, not on taste.
 
 ## 3. Verify claims
 
@@ -38,4 +38,4 @@ Every statement in the PR body, release notes or report (a number, a timeout, a 
 - Verdict in one line: ready / ready after fixes / not ready.
 - Findings ranked by severity, each with `file:line`, what goes wrong, and a concrete case that triggers it.
 - Separate what you verified from what you suspect.
-- Post comments on GitHub only when the user asks. Never approve or merge on your own.
+- Post comments on GitHub only when the user asks. Never submit a GitHub approval or merge on your own; the verdict is advice to the user.

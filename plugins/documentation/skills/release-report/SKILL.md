@@ -25,6 +25,6 @@ A short PDF for the people who run and use the system. Every claim in it must ma
 ## Build
 
 - Keep the project's existing report template and design. Don't redesign it.
-- Source is HTML, rendered with headless Chrome: `--headless --print-to-pdf=<out>.pdf --no-pdf-header-footer <file>.html`, A4.
+- Source is HTML with `@page { size: A4; }` in its CSS (Chrome defaults to Letter otherwise), rendered with headless Chrome: `--headless --print-to-pdf=<out>.pdf --no-pdf-header-footer <file>.html`.
 - Open the PDF and check page breaks and tables before handing it over.
 - Save it where the project keeps reports (usually `docs/reports/Release_X.Y.Z.pdf`).

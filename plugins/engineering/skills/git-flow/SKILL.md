@@ -21,6 +21,8 @@ If the repo has its own `docs/git.md`, it wins over this skill.
 
 Two branches that both have to land: one PR at a time into `development`, the one with large file moves first.
 
+Repo with no `development` branch (a solo or small repo, decided by its owner): `main` is the only trunk. Work goes to `main` the way the owner says, by PR or directly, and the release steps that mention `development` are skipped.
+
 ## Issues
 
 - Open the issue before writing code, unless the user says otherwise.

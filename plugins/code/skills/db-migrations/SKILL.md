@@ -46,15 +46,15 @@ The live database has real rows and its own migration history. A migration that 
 
 | Need | Pattern |
 | --- | --- |
-| Index on a big table | PostgreSQL `CREATE INDEX CONCURRENTLY` (outside a transaction); MySQL online DDL (`ALGORITHM=INPLACE, LOCK=NONE`) |
+| Index on a big table | PostgreSQL `CREATE INDEX CONCURRENTLY` (outside a transaction; Django `AddIndexConcurrently` in a migration with `atomic = False`); MySQL/InnoDB: request `ALGORITHM=INPLACE, LOCK=NONE` so it errors instead of silently locking |
 | FK or CHECK on a big table | PostgreSQL: add `NOT VALID`, then `VALIDATE CONSTRAINT` |
 | New required column | Add nullable (or with a DB default) → backfill in batches → set `NOT NULL` |
 | Unique on existing data | Add nullable → backfill unique values → build unique index concurrently → constrain |
 | Drop or rename | Two releases: stop using it in code, deploy, then drop |
-| Any locking statement | Set a `lock_timeout` first, so it fails fast instead of queueing every query |
+| Any locking statement | Fail fast instead of queueing every query: PostgreSQL `SET lock_timeout`, MySQL `SET SESSION lock_wait_timeout` |
 | Data migration | Batches, a reverse step, and a dry run first |
 
-Framework details (Django `AddIndexConcurrently`, `SeparateDatabaseAndState`, `db_default`) follow the same patterns; they usually need a hand-written migration, so explain it and let the owner decide.
+These patterns usually need a hand-written or split migration (Django: `SeparateDatabaseAndState` for drops; `db_default` on Django 5+ sets the default in the database, not only in Python). Explain it and let the owner decide.
 
 ## Tell the owner
 

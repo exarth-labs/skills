@@ -22,7 +22,7 @@ The goal: right the first time, secure, and so small and clean that a senior eng
 - Out-of-scope change needed (another app, a model or migration, a shared helper, design)? Stop and ask.
 - Problems spotted in passing go at the end of the reply: one line each, the three that matter most, details only if asked.
 - Always ask first: push, merge, deploy, live database, delete, anything sent to a client.
-- No builds, installs or app launches as a self-chosen check. Say one would help and let the user decide.
+- Checks are fine: the tests for the change, a compile, a lint, opening a page the user already runs. Builds, installs, deploys or starting servers as a self-chosen check are not: say one would help and let the user decide.
 
 ## The smallest complete change
 

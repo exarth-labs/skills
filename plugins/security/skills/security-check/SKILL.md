@@ -36,7 +36,7 @@ Security is part of the design, not a later patch. Flag any issue you notice in 
 
 1. Static: the stack's scanners (Python `bandit` + `pip-audit` + Django `check --deploy`; PHP `composer audit`; Rails `brakeman` + `bundle audit`; JS `npm audit` + eslint security rules), then grep for CSRF exemptions, raw SQL, raw-HTML escapes, hard-coded keys, debug-mode defaults, unpinned deps.
 2. Live, only against a server the owner points you to: headers and CSP, auth (CSRF, cookies, brute-force lockout, reset rate-limit), CORS, XSS, admin exposure.
-3. If the repo has a pentest harness (e.g. `docs/scripts/security/pentest.sh`), use it, and adjust its expectations to this project's deliberate settings so they don't show as false failures.
+3. If the repo has a pentest harness (e.g. `docs/scripts/security/pentest.sh`), use it. Mark a check as expected only when the owner chose that setting on purpose and it is written down; never relax a check to make a real gap pass.
 4. Report findings in `docs/maintenance/security/`: severity, where, how to reproduce, the fix. No secrets in the report.
 
 Fixing a finding is a separate, agreed task.

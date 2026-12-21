@@ -22,11 +22,11 @@ Report what you found, file by file.
 
 ## 2. If it must run
 
-- Only in isolation: a Docker container or VM with no host mounts, no secrets, network off or limited.
-- Install with scripts off: `npm install --ignore-scripts`, `pip download` and inspect before install.
+- Only in isolation: a Docker container or VM with no host mounts, no secrets, no SSH agent or cloud credentials, network off (or limited to the package registry while installing), as a non-root user.
+- Install inside that sandbox, with scripts off where the tool allows (`npm install --ignore-scripts`, `pnpm install --ignore-scripts`). `--ignore-scripts` does not stop code that runs later on `require` or `npm run`. Python has no safe off switch: building a source package runs its `setup.py`/build backend, even for `pip download`. So all Python installs happen in the sandbox too.
 - Remind the user of this rule and get an explicit yes before running, every time.
 
 ## 3. Files and archives
 
-- Each download or extracted archive goes in its own new empty folder.
+- Each download or extracted archive goes in its own new empty folder. List an archive's contents before extracting, and refuse absolute paths, `..` and symlinks pointing outside it.
 - Run your own scripts from a different folder and pass paths in; run Python with `-I` so a planted module is never imported.
