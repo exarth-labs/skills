@@ -27,11 +27,19 @@ For each change, at least:
 
 Money and calculations: assert exact values from a worked example, not just "no error".
 
+## A good test
+
+- Tests behaviour through the public way in (a view, a helper, a command), not private internals. A refactor that keeps behaviour must not break it.
+- The expected value comes from an independent source: a worked example, the spec, a known-good file. Never recompute it the way the code does; that test can't fail.
+- Mocks only at the edge (HTTP, email, external APIs), and they return what the real service returns: copy a recorded response.
+- One slice at a time: one test, then the code to pass it, then the next. Not all tests first.
+- Reads like a sentence: `test_other_company_user_gets_404`.
+
 ## Running
 
 - Run **only** the tests for what changed: the one or two test files you wrote or touched. Never the whole suite, not even before a commit, unless the user asks.
 - If the project's instructions say to run tests only when asked, write them and say "written, not run yet".
-- For a bug: write the test first, watch it fail, then fix and watch it pass.
+- For a bug: write the test first, watch it fail, then fix and watch it pass. Finding the cause: `debugging`.
 - Report the real output: counts, and any failure with its message. Never "should pass".
 
 ## Other checks

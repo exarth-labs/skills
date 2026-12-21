@@ -7,22 +7,30 @@ description: Security as part of every change - authorization on every view and 
 
 Security is part of the design, not a later patch. Flag any issue you notice in passing, even outside the task, in one line.
 
+## New feature: two-minute threat model
+
+1. **Where does outside data come in?** Forms, URLs, uploads, webhooks, imported files, third-party APIs, LLM output.
+2. **What is worth stealing or breaking?** Personal data, money movement, admin actions, credentials.
+3. **How would I misuse this?** Another company's ID in the URL, a double click, a huge file, a replayed webhook. Write the top abuse case as the first test.
+
 ## Every change
 
 | Area | Check |
 | --- | --- |
 | Authorization | Every view and API checks who may act; querysets are filtered to the user's scope (company, owner). Object IDs from the URL are never trusted alone. |
 | Input | Validate and bound every input: forms/serializers, file type by content (not extension), size limits, allowed values. |
-| Output | Escape by default; `mark_safe`, `|safe`, raw HTML need a reason. No inline JS under CSP. |
+| Output | Escape by default; `mark_safe`, the `safe` filter, raw HTML need a reason. No inline JS under CSP. Users see generic errors; stack traces go to logs only. |
 | Injection | ORM or parameterised queries only; no string-built SQL, shell or file paths from user input. |
 | Secrets & PII | Never in code, logs, URLs, templates, error pages, issues or git. Logs mask IDs, emails, account numbers. |
 | Sessions & CSRF | No `csrf_exempt` without a reason written down; cookies `Secure`, `HttpOnly`, `SameSite`. |
 | External calls | Timeout on every call; retries are idempotent; webhooks verify signatures. |
 | Files | Uploaded and generated files that hold personal data are served behind login, not from a public media path. |
 | Rate limits | Sign-in, password reset, OTP and public forms are throttled. |
-| Dependencies | New package: maintained, widely used, pinned; read it first (`exarth-engineering:untrusted-code`). |
+| CORS & caching | CORS from an explicit origin list, never `*` with credentials. Cache keys include the user and permissions. |
+| Personal data | Collect only what has a purpose; know which fields are personal, and how they get deleted. |
+| Dependencies | New package: maintained, widely used, pinned; read it first (`exarth-engineering:untrusted-code`). Run `pip-audit` / `npm audit` before a release; never `audit fix --force` blindly. |
 
-Security-sensitive features (sign-in, sessions, impersonation, permissions, API keys) need a design note and a yes first (`exarth-architecture:design-first`).
+**Ask first:** new or changed sign-in/auth flows, a new kind of personal data, a new external integration, CORS changes, new upload handlers, rate-limit changes, new roles or elevated permissions. These need a design note and a yes (`exarth-architecture:design-first`).
 
 ## Security review or pentest
 
