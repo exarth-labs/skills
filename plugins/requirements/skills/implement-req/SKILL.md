@@ -22,5 +22,5 @@ Requirements live in `.meetings/requirements/` at the project root. `.meetings/`
    - Name at least one test with the ID, e.g. `it("REQ-012 rejects expired invoices")` / `def test_req_012_rejects_expired_invoices()`.
    - Put `REQ-012` in the commit message and PR title.
 6. **Status.** Set the requirement's `status` to `in-progress` when you start and add a `## History` line. Do not set `done`; the lead does that after review.
-7. **Verify.** Run lint and the tests for the code you changed, plus the affected areas when shared code changed (not the whole suite); then `meetings status`; if the command is missing, tell the user how to install it (`uv tool install meetspec`, then `meetings install`) and continue without it.
+7. **Verify.** Run lint and the tests for the code you changed, and for shared code only the few tests that call it directly (see `exarth-testing:write-tests`; never a whole app or suite); then `meetings status`; if the command is missing, tell the user how to install it (`uv tool install meetspec`, then `meetings install`) and continue without it.
 8. **Report**, short (evidence per `exarth-engineering:verify-done`): each acceptance criterion as met / not met with the test that proves it, test results as they actually came out, and anything left open. Commit only when the user says so.

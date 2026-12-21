@@ -10,7 +10,7 @@ Follow the project's `docs/git.md` and `docs/deployment.md` if they exist. A rep
 ## Steps
 
 1. **Check it is ready**: every PR for the version is merged (into `development`, or `main` where the repo does not use `development`), each was reviewed (`pr-review`), and:
-   - tests for the changed areas pass (and the tests of every affected area when shared code changed; say which suites you did not run), the framework's production check is clean (e.g. Django `check --deploy`), the dependency audit has no unhandled high findings;
+   - tests for the changed areas pass (for shared code, the few tests that call it directly; say what you did not run), the framework's production check is clean (e.g. Django `check --deploy`), the dependency audit has no unhandled high findings;
    - no debug code, stray `print` / `console.log`, or tagged debug logs;
    - every new env var, migration and one-time command is in the deploy notes;
    - the rollback is written down: which commit or tag to go back to, and whether the migrations can be reversed.

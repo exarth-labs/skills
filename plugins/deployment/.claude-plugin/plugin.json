@@ -1,7 +1,7 @@
 {
   "name": "exarth-deployment",
   "description": "Releases, deploy notes, reviewing a PR before it ships and handling review feedback.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": { "name": "Exarth Labs" },
   "license": "MIT"
 }

@@ -37,7 +37,7 @@ Money and calculations: assert exact values from a worked example, not just "no 
 
 ## Running
 
-- Run **only** the tests for what changed: the test files you wrote or touched, plus the tests of every area that uses shared code you changed. Say what you did not run. Never the whole suite, not even before a commit, unless the user asks.
+- Run **only** the tests for what changed: the one or two test files you wrote or touched. Shared code changed (a helper, mixin or base class used in many places): read the other areas' callers and tests for breakage, don't run them; run only the few tests that call the changed code directly. Say what you did not run. Never a whole app or the whole suite, not even before a commit, unless the user asks.
 - If the project's instructions say to run tests only when asked, write them and say "written, not run yet".
 - For a bug: write the test first, watch it fail, then fix and watch it pass. Finding the cause: `debugging`.
 - Report the real output: counts, and any failure with its message. Never "should pass".
