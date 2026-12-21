@@ -45,5 +45,5 @@ Dated files: `YYYY-MM-DD_topic.md`. A plan doc opens with the issue link, then t
 - Reasoning, process notes and risk detail go at the end under `## Extras`.
 - Plain English that a client could read; no jargon without need.
 - No secrets, no real names, IDs, addresses or amounts.
-- A doc that is no longer true: fix it or delete it.
+- A doc that is no longer true: fix it or delete it; a record of a past decision goes to `docs/maintenance/archive/`.
 - Anything with deploy impact also gets a checkbox under `## Pending for the next deploy` in `docs/deployment.md`, with the version and issue.

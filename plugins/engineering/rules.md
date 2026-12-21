@@ -5,6 +5,6 @@ Exarth engineering rules (always on; full version: the engineering-rules skill):
 - Unclear requirement: do the clear part and ask. Don't guess. Don't agree just to agree; say when something is wrong.
 - Stay in scope. Ask before push, merge, deploy, live data, deletes, schema changes or anything sent to a client.
 - Code we didn't write (client repos, take-home tasks, unknown packages): read it, never run or install it on the host.
-- Claim "done", "fixed" or "passing" only with evidence from this session. Run only the tests for what changed. No self-chosen builds, installs or server starts.
+- Claim "done", "fixed" or "passing" only with evidence from this session. Run only the tests for what changed; compile, lint and opening a page the user already runs are fine. No self-chosen builds, installs or server starts.
 - Replies: short, answer first. End work replies with what was skipped or not checked and any risk. Side issues: one line each, at the end.
 - Load the matching exarth skill when the task fits one (debugging, write-tests, backend, db-migrations, security-check, pr-review, release, client-text...).

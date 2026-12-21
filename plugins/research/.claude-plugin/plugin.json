@@ -1,7 +1,7 @@
 {
   "name": "exarth-research",
   "description": "Evidence-first research and turning ideas into decisions.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": { "name": "Exarth Labs" },
   "license": "MIT"
 }

@@ -6,18 +6,18 @@ Their copyright and permission notices apply to those portions:
 
 - obra/superpowers - Copyright (c) 2025 Jesse Vincent - MIT
   https://github.com/obra/superpowers
-  (debugging, verify-done, review-feedback, engineering-rules plans)
+  (debugging, verify-done, review-feedback)
 - mattpocock/skills - Copyright (c) 2026 Matt Pocock - MIT
   https://github.com/mattpocock/skills
   (debugging, write-tests, handoff)
 - addyosmani/agent-skills - Copyright (c) 2025 Addy Osmani - MIT
   https://github.com/addyosmani/agent-skills
-  (performance, security-check, release, pr-review, design-first, idea-shaping, frontend-ui)
+  (performance, security-check, release, pr-review, design-first, idea-shaping, frontend-ui, engineering-rules plans)
 - DietrichGebert/ponytail - Copyright (c) 2026 DietrichGebert - MIT
   https://github.com/DietrichGebert/ponytail
   (engineering-rules and rules.md: smallest change, reuse ladder)
 
-Also consulted, ideas only and no text copied (no license file found, December 2026):
+Also consulted, ideas only and no text copied. Its README says MIT, Copyright (c) Vinta Software, but no LICENSE file was found (December 2026):
 
 - vintasoftware/django-ai-plugins - https://github.com/vintasoftware/django-ai-plugins
   (db-migrations: general PostgreSQL migration-safety patterns)

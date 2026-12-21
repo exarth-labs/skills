@@ -23,7 +23,7 @@ Only the text was read; nothing was installed or run. Stars measure popularity, 
 | Client versions | `version-pack` | Client's words kept unedited (personal data redacted), apart from our reading |
 | Client text | `client-text` | Forward-ready, paste-safe, defaults under every question |
 | Live data | `live-data-safety` | Read-only rules for production and client portals; nothing comparable in the sources |
-| Untrusted code | `untrusted-code` | Covers fake-job malware in config files and `.npmrc`; the sources cover dependency audits |
+| Untrusted code | `untrusted-code` | Covers fake-job malware in config files and `.npmrc`; the sources cover dependency and package-supply-chain audits |
 | Money & ledgers | `design-first` | Source-of-truth and reconcile rules go further than a generic ADR |
 | UI in existing products | `frontend-ui` | "Match the existing page, don't redesign" is the rule reviewers enforce |
 
@@ -35,7 +35,7 @@ Only the text was read; nothing was installed or run. Stars measure popularity, 
 | "Done" without proof | superpowers verification-before-completion | `verify-done` |
 | Handling review comments | superpowers receiving-code-review | `review-feedback` |
 | Performance as a process | addyosmani performance-optimization | `performance` (keep-or-revert, EXPLAIN, cache keys) |
-| Migration locks on live databases | vintasoftware django-safe-migration | `db-migrations` (any ORM; review only, owner runs them) |
+| Migration locks on live databases | vintasoftware django-safe-migration | `db-migrations` (PostgreSQL/MySQL; the named tools; review only, owner runs them) |
 | Smallest diff, reuse ladder | ponytail | `engineering-rules` and `rules.md`: diff matches the ask, reuse ladder, cheapest to run |
 | Shaping a vague idea | addyosmani idea-refine | `idea-shaping` |
 | Passing work on | mattpocock handoff | `handoff` |
@@ -44,12 +44,12 @@ Only the text was read; nothing was installed or run. Stars measure popularity, 
 | Release safety | addyosmani shipping-and-launch | `release`: pre-release checks, rollback, after-deploy watch |
 | Review structure | addyosmani code-review-and-quality | `pr-review`: bolted-on logic, verdict standard |
 | Decision records | addyosmani documentation-and-adrs | `design-first`: short decision record |
-| Plans | superpowers writing-plans, addyosmani planning | `engineering-rules`: vertical slices, risky steps early |
+| Plans | addyosmani planning | `engineering-rules`: vertical slices, risky steps early |
 | UI states & a11y | addyosmani frontend-ui-engineering | `frontend-ui`: loading/empty/error, keyboard, contrast |
 
 ## Deliberately not taken
 
 - Parallel subagent build pipelines (mattpocock `implement-spec`): costly, and against our one-step-at-a-time rule.
 - Feature-flag rollouts and CI gates: the team deploys by hand; skills don't add CI unless asked.
-- Test-first for every change: we write tests for new logic with each change, and test-first for bugs.
+- Mandatory test-first for every change: tests ship with each change that has logic; for bugs and risky logic we write the test first.
 - Long bundled references (10k+ words): our skills stay short; stack notes are a page each.

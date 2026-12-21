@@ -32,12 +32,12 @@ Money and calculations: assert exact values from a worked example, not just "no 
 - Tests behaviour through the public way in (a view, a helper, a command), not private internals. A refactor that keeps behaviour must not break it.
 - The expected value comes from an independent source: a worked example, the spec, a known-good file. Never recompute it the way the code does; that test can't fail.
 - Mocks only at the edge (HTTP, email, external APIs), and they return what the real service returns: copy a recorded response.
-- One slice at a time: one test, then the code to pass it, then the next. Not all tests first.
+- One slice at a time: a test and the code for it, then the next. Not all tests up front. For risky logic (money, auth, parsers), write the test first and watch it fail.
 - Reads like a sentence: `test_other_company_user_gets_404`.
 
 ## Running
 
-- Run **only** the tests for what changed: the one or two test files you wrote or touched. Never the whole suite, not even before a commit, unless the user asks.
+- Run **only** the tests for what changed: the test files you wrote or touched, plus the tests of every area that uses shared code you changed. Say what you did not run. Never the whole suite, not even before a commit, unless the user asks.
 - If the project's instructions say to run tests only when asked, write them and say "written, not run yet".
 - For a bug: write the test first, watch it fail, then fix and watch it pass. Finding the cause: `debugging`.
 - Report the real output: counts, and any failure with its message. Never "should pass".

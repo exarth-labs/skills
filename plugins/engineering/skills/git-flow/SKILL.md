@@ -21,7 +21,7 @@ If the repo has its own `docs/git.md`, it wins over this skill.
 
 Two branches that both have to land: one PR at a time into `development`, the one with large file moves first.
 
-Repo with no `development` branch (a solo or small repo, decided by its owner): `main` is the only trunk. Work goes to `main` the way the owner says, by PR or directly, and the release steps that mention `development` are skipped.
+Repo that does not use a `development` branch (a solo or small repo, decided by its owner or stated in its `docs/git.md`): `main` is the only trunk. Work goes to `main` the way the owner says, by PR or directly; steps that mention `development` are skipped.
 
 ## Issues
 
@@ -33,8 +33,8 @@ Repo with no `development` branch (a solo or small repo, decided by its owner): 
 ## Commits
 
 - **Commit only when the user says so**, and only when a piece of work is finished, not after every edit. When the task is done, say it is ready to commit and wait.
-- Subject: `TYPE/SCOPE | what changed (#id)`. Types: `FEAT`, `FIX`, `HOTFIX`, `UPDT`, `DOCS`. Another repo's issue: `owner/repo#id`. Ask for the id if unsure.
-- One finished thing per commit. At the end, one general commit may sweep up whatever else is left, the user's changes included, but only when asked.
+- Subject: `TYPE/SCOPE | what changed (#id)`. Types: `FEAT`, `FIX`, `HOTFIX`, `UPDT`, `DOCS`. Another repo's issue: `owner/repo#id`. Ask for the id if unsure; omit `(#id)` when the repo has no issue tracker or does not use issue ids.
+- One finished thing per commit. If the user asks for one general commit at the end, include only the files you changed; never sweep up the user's unrelated changes.
 - **Never** add `Co-Authored-By: Claude`, `Claude-Session` or any AI attribution.
 - The user may have files staged. Always `git commit -m "..." -- <your paths>`. Never unstage their files; for a rebase or branch switch, use a worktree.
 - Never commit `.env`, databases, migration files (when the repo ignores them), real client files or secrets. Stage by name, never `git add -A`.
@@ -43,4 +43,4 @@ Repo with no `development` branch (a solo or small repo, decided by its owner): 
 
 - Title like a commit. Body: what changed, why, how it was tested, `Closes #id`, and deploy notes (new env var, one-time command).
 - No closing keywords for issues that stay open across several PRs.
-- Never merge without the user's yes. A merged hotfix or release must be merged back into `development`.
+- Never merge without the user's yes. A merged hotfix or release must be merged back into `development` where the repo uses it.

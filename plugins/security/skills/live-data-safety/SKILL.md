@@ -17,14 +17,14 @@ Live systems hold real people's data and real money. A mistake there cannot be u
 ## Real data
 
 - Don't download client files. Read what you need in the browser or the read-only view.
-- Real files that must be on disk go in the repo's gitignored local-data folder, never in git, docs, issues or chat.
-- Never copy personal data (names, IDs, SSNs, addresses, amounts) into notes, reports, commit messages or prompts. Describe it instead.
+- Real files that must be on disk go in the repo's gitignored local-data folder (e.g. `.local-data/`, listed in `.git/info/exclude`), never in git, docs, issues or chat.
+- Never copy personal data (names, personal or member IDs, SSNs, addresses, amounts) into notes, reports, commit messages or prompts. Describe it instead: non-personal record reference (e.g. row/order key), masked value, only the field needed.
 
 ## Answering questions from live data
 
 1. Discuss what you plan to check with the user first.
-2. Every claim comes with proof: the record and value you read, and the code line that produced it. Nothing from memory or assumption.
-3. Take screenshots as you go, saved for the report.
+2. Every claim comes with proof: a non-personal record reference (e.g. row/order key) and only the field you read (masked where personal), and the code line that produced it. Never paste a full record or unmasked PII. Nothing from memory or assumption.
+3. Take screenshots when needed as proof, not on every step; crop or mask personal data before saving, and keep them in the local-data folder, never in git, notes or chat.
 4. Write the report only after the user agrees with the findings.
 
 ## Changes that reach live

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "How the Exarth team works: one plugin per area, turn on only what the task needs.",
-    "version": "2.0.0"
+    "version": "2.0.1"
   },
   "plugins": [
     {
