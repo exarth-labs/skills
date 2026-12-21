@@ -22,6 +22,8 @@ Exarth Skills puts that engineer inside your agent: 27 short skills, grouped int
 
 | Without | With Exarth Skills |
 | --- | --- |
+| A one-line ask becomes ten files of changes | The diff matches the ask; more places only after saying why |
+| Writes a new helper, library or loop | Reuses what the codebase, framework or database already has |
 | Guesses when the ask is unclear | Asks, then builds the clear part |
 | "Should pass now" | Runs the check, shows the output |
 | Patches the symptom | Finds the root cause with a failing check first |
@@ -46,7 +48,12 @@ flowchart LR
   I --> J[req-check]
 ```
 
-Every skill is a short checklist (under ~80 lines). Only its one-line description sits in context; the body loads when the task calls for it. A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a skill.
+Two layers:
+
+1. **Always on.** `exarth-engineering` adds about 360 tokens of core rules at the start of every session (a `SessionStart` hook that only prints `rules.md`): the diff matches the ask, reuse before writing, never cut security, evidence before "done".
+2. **On demand.** Every skill is a short checklist (under ~80 lines). Only its one-line description sits in context; the body, and a stack note like `backend/references/laravel.md`, loads only when the task needs it.
+
+A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a skill.
 
 ## Plugins
 
@@ -57,7 +64,7 @@ Every skill is a short checklist (under ~80 lines). Only its one-line descriptio
 | `exarth-requirements` | `process-meeting`, `implement-req`, `req-check`, `version-pack`, `client-text` | Client meeting → requirement → code → check, and what the client reads |
 | `exarth-documentation` | `docs-system`, `release-report` | Where docs go and how to write them |
 | `exarth-architecture` | `design-first`, `diagrams` | Design notes & decision records for risky work, Mermaid diagrams |
-| `exarth-code` | `django-backend`, `django-migrations`, `performance`, `frontend-ui` | Backend, migrations on live data, measured speed-ups, UI |
+| `exarth-code` | `backend`, `db-migrations`, `performance`, `frontend-ui` | Backend in any framework (Django, FastAPI, Laravel, Rails, Node notes), migrations on live data, measured speed-ups, UI |
 | `exarth-testing` | `write-tests`, `debugging` | What to test and how much to run; root cause before fix |
 | `exarth-security` | `security-check`, `live-data-safety` | Security in every change, production rules |
 | `exarth-deployment` | `release`, `pr-review`, `review-feedback` | Shipping a version, reviewing before merge, answering review |
@@ -88,7 +95,7 @@ Skills trigger on their own from what you ask ("this page is slow", "review PR 4
 | "Something's broken" | `debugging` |
 | "Is it done?" | `verify-done` |
 | "Check this PR" | `pr-review` |
-| "Is this migration safe?" | `django-migrations` |
+| "Is this migration safe?" | `db-migrations` |
 | "Write the reply to the client" | `client-text` |
 | "Ship 1.4.0" | `release` |
 | "I have an idea…" | `idea-shaping` |
@@ -101,10 +108,10 @@ Our own rules, learned on live client systems with real data, then compared line
 ## FAQ
 
 **Does it save tokens?**
-Not benchmarked yet, so no numbers. All 27 descriptions together are about 1,900 tokens; a loaded skill adds roughly 400 to 900. The bigger savings come from behaviour: running only the changed tests, no self-chosen builds, short replies, the simplest correct code.
+Fixed cost: ~360 tokens of always-on rules, plus ~1,900 for all 27 skill descriptions if every plugin is on (turn off the ones you don't need). A loaded skill adds roughly 400 to 900. The savings come from behaviour: the smallest diff, running only the changed tests, no self-chosen builds, short replies. Early spot checks in a test project matched the asked diff exactly (a one-line ask, a one-line change); a proper benchmark with repeated runs is still to come, so no headline numbers yet.
 
 **Is it only for Django?**
-No. Most skills are stack-free. `django-backend` and `django-migrations` are Django-specific; skip `exarth-code` on other stacks.
+No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI/Flask, Laravel, Rails and Node (Express, NestJS, Next.js) that load only for that stack; `db-migrations` covers Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex and Flyway.
 
 **My project does it differently.**
 Write it in your `CLAUDE.md`, `AGENTS.md` or `docs/`. The project always wins.
@@ -118,6 +125,8 @@ Yes: branch, edit, PR into `main`. Keep it short, and never put client names, re
 .claude-plugin/marketplace.json
 plugins/<area>/.claude-plugin/plugin.json
 plugins/<area>/skills/<skill>/SKILL.md
+plugins/<area>/skills/<skill>/references/*.md   stack notes, loaded on demand
+plugins/engineering/rules.md + hooks/hooks.json  always-on core rules
 docs/comparison.md
 ```
 

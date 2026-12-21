@@ -34,7 +34,8 @@ Stars measure popularity, not fit. Nothing was installed or run; only the text w
 | "Done" without proof | superpowers verification-before-completion | `verify-done` |
 | Handling review comments | superpowers receiving-code-review | `review-feedback` |
 | Performance as a process | addyosmani performance-optimization | `performance` (keep-or-revert, EXPLAIN, cache keys) |
-| Migration locks on PostgreSQL | vintasoftware django-safe-migration | `django-migrations` (review only; owner runs them) |
+| Migration locks on live databases | vintasoftware django-safe-migration | `db-migrations` (any ORM; review only, owner runs them) |
+| Smallest diff, reuse ladder | DietrichGebert/ponytail | `engineering-rules`: diff matches the ask, climb the reuse ladder, cheapest to run |
 | Shaping a vague idea | addyosmani idea-refine | `idea-shaping` |
 | Passing work on | mattpocock handoff | `handoff` |
 | Weak tests | mattpocock tdd | `write-tests`: independent expected values, no tautologies, real-shaped mocks |

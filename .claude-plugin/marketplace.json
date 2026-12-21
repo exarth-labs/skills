@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "How the Exarth team works: one plugin per area, turn on only what the task needs.",
-    "version": "1.1.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "exarth-engineering",
       "source": "./plugins/engineering",
-      "description": "Working rules, evidence before done, Git Flow, handoffs and untrusted-code safety. Turn on in every project."
+      "description": "Always-on core rules (smallest diff, reuse first, evidence before done), plus Git Flow, handoffs and untrusted-code safety. Turn on in every project."
     },
     {
       "name": "exarth-research",
@@ -36,7 +36,7 @@
     {
       "name": "exarth-code",
       "source": "./plugins/code",
-      "description": "Django backend, migrations on live data, performance and frontend UI rules."
+      "description": "Backend for any framework (with Django, FastAPI, Laravel, Rails and Node notes), migrations on live data, performance and frontend UI."
     },
     {
       "name": "exarth-testing",
