@@ -34,7 +34,7 @@ How these compare with the top community skills, and what was adopted: [`docs/co
 - A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides win over a skill.
 - Short: a skill is a checklist, not an essay. Under ~80 lines.
 - No client names, real data, secrets or project paths. This repo is public.
-- Change a skill through a PR into `development` (see `git-flow`).
+- Change a skill on a `feat/` or `fix/` branch and merge it into `main` by PR.
 
 ## Layout
 
