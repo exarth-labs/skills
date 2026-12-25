@@ -5,7 +5,9 @@ description: Safety rules for code the team did not write - client projects, job
 
 # Untrusted code
 
-Code that is not from the team's own repos never runs, installs or builds on the host machine. This holds even when the user asks, or forgets. Fake "client" jobs ship malware that runs on `npm install` or `npm run dev`.
+**The team's first rule, above every other: no device or server is ever compromised.** When this rule and the task conflict, the task waits.
+
+Code that is not from the team's own repos never runs, installs or builds on the host machine or on a server. This holds even when the user asks, or forgets. Fake "client" jobs ship malware that runs on `npm install` or `npm run dev`.
 
 ## 1. Read it first (static review)
 
@@ -30,3 +32,14 @@ Report what you found, file by file.
 
 - Each download or extracted archive goes in its own new empty folder. List an archive's contents before extracting, and refuse absolute paths, `..` and symlinks pointing outside it.
 - Run your own scripts from a different folder and pass paths in; run Python with `-I` so a planted module is never imported.
+
+## 4. New packages and tools
+
+- Before adding a package, plugin, browser extension or `npx` tool: check the exact name, the publisher and the install scripts. Prefer what is already installed.
+- Nothing is installed or changed on a server without a yes. Several sites and apps can share one server, so one hole reaches all of them.
+
+## 5. A site or system that looks hacked
+
+- Don't open it in a real browser and don't log in to it. Fetch the page as text only.
+- Tell the user right away: what you saw, where, and what else shares that hosting.
+- Take links to it off the team's own sites.
