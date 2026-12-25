@@ -1,6 +1,6 @@
 ---
 name: frontend-ui
-description: Rules for UI work in existing products, any stack (server templates, React, Vue, Next.js, Flutter) - copy the structure of an existing screen, reuse its components, never change design unasked, cover loading/empty/error states, check it running, keep web and PDF twins in sync. Use when building or changing any page, screen, template, component, style or screen text.
+description: Rules for UI work in existing products, any stack (server templates, React, Vue, Next.js, Flutter) - copy the structure of an existing screen, reuse its components, never change design unasked, cover loading/empty/error states, check it running, keep web and PDF twins in sync, avoid the generic AI-made look. Use when building or changing any page, screen, template, component, style or screen text.
 ---
 
 # Frontend UI
@@ -20,6 +20,26 @@ Design inconsistency is the first thing reviewers reject. The existing design is
 - Layout, CSS, headings, wrappers, fonts, colours: only when asked. Bugs may be fixed; design may not.
 - Think the design has a problem? Say so and wait.
 - Site-wide style change that was asked for: try it on one or two sections first, show screenshots, roll out after a yes.
+
+## No AI-made look
+
+For anything new, or a redesign that was asked for. In an existing product, matching it comes first: report these patterns, don't strip them out unasked.
+
+- Don't reach for the stock patterns:
+  - a pill with a coloured dot for status; tag pills on every card
+  - numbered labels (`01 / About`) where order means nothing; small spaced capitals above every heading
+  - one gradient or accent-coloured word in a heading
+  - glow blobs, particles, faint grids and glass panels as filler
+  - an outlined button with an arrow; vague labels ("Explore", "Discover", "Learn more")
+  - everything in a rounded, bordered card; rows of three icon cards; made-up stats
+- Each may be used only when it does a real job or the owner asked for it.
+- Take the idea from the subject: its objects, words, photos and data. If the page would suit any other company after swapping the logo, it isn't designed yet.
+- Buttons say what happens: "Play on Google Play", not "Explore the game".
+
+## One pattern
+
+- Items of the same kind show the same fields, in the same order and place. A field missing for some: fill it for all or drop it for all; don't let the layout jump.
+- One set for the whole product: main button, secondary action, corner sizes, heading style and alignment, spacing.
 
 ## Screen text
 
