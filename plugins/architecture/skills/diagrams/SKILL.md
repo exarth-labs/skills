@@ -1,6 +1,6 @@
 ---
 name: diagrams
-description: Draw diagrams that live in the repo - ERDs, flows, sequence and architecture diagrams in Mermaid inside markdown. Use when a design note, doc or explanation needs a picture of data, a flow, states or system boundaries.
+description: Use when a design note, doc or explanation needs a picture - ERD, flow, sequence or architecture diagram, drawn in Mermaid inside markdown.
 ---
 
 # Diagrams

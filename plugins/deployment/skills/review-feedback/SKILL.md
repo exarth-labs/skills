@@ -1,6 +1,6 @@
 ---
 name: review-feedback
-description: Handle review comments on your own work - from a reviewer, a tester, a bot or the owner - by checking each one against the code before acting, pushing back when it is wrong, and fixing one item at a time. Use when a PR gets comments, a tester reports problems, or the user pastes review feedback.
+description: Use when your own work gets review comments, a tester reports problems, or the user pastes feedback. Check each comment against the code, push back when it is wrong, fix one at a time.
 ---
 
 # Handling review feedback

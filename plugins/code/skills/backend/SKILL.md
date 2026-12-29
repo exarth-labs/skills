@@ -1,6 +1,6 @@
 ---
 name: backend
-description: How to write server-side code in any framework (Django, FastAPI, Flask, Laravel, Rails, Express, NestJS, Next.js API routes) - where code goes, thin handlers, reuse before writing, one rule in one place, authz on every query, fast queries, safe model changes. Use whenever writing or changing server code, even small changes - adding a field or column, a route, endpoint, controller, view, model, service, job, command, template or API.
+description: Use whenever writing or changing server code, even small changes - a field, route, endpoint, view, controller, model, service, background job, command, template or API - in Django, FastAPI, Flask, Laravel, Rails, Express, NestJS or Next.js. Where code goes, authz, fast queries.
 ---
 
 # Backend
@@ -14,6 +14,7 @@ The project's own guides (`docs/developer.md`, `AGENTS.md`, `CLAUDE.md`) come fi
 | Laravel | `references/laravel.md` |
 | Rails | `references/rails.md` |
 | Node: Express, NestJS, Next.js | `references/node.md` |
+| Any background job or queue (also read this) | `references/celery.md` |
 
 Other stack? The rules below still hold; follow the framework's own conventions.
 

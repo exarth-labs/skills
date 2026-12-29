@@ -1,6 +1,6 @@
 ---
 name: implement-req
-description: Implement an approved requirement by its REQ ID, linking code and tests back to it. Use when asked to implement, build or work on REQ-###.
+description: Use when asked to implement, build or work on REQ-###. Builds an approved requirement and links code and tests back to its ID.
 ---
 
 # Implement a requirement

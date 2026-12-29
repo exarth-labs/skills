@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "How the Exarth team works: one plugin per area, turn on only what the task needs.",
-    "version": "2.0.1"
+    "version": "2.1.0"
   },
   "plugins": [
     {
@@ -36,7 +36,7 @@
     {
       "name": "exarth-code",
       "source": "./plugins/code",
-      "description": "Backend for any framework (with Django, FastAPI, Laravel, Rails and Node notes), migrations on live data, performance and frontend UI."
+      "description": "Backend for any framework (with Django, FastAPI, Laravel, Rails, Node, background-job and Flutter notes), migrations on live data, performance and frontend UI."
     },
     {
       "name": "exarth-testing",

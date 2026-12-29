@@ -1,11 +1,13 @@
 ---
 name: frontend-ui
-description: Rules for UI work in existing products, any stack (server templates, React, Vue, Next.js, Flutter) - copy the structure of an existing screen, reuse its components, never change design unasked, cover loading/empty/error states, check it running, keep web and PDF twins in sync, avoid the generic AI-made look. Use when building or changing any page, screen, template, component, style or screen text.
+description: Use when building or changing any page, screen, template, component, style or screen text - server templates, React, Vue, Next.js, Flutter. Match the existing design, never change it unasked, cover loading, empty and error states.
 ---
 
 # Frontend UI
 
 Design inconsistency is the first thing reviewers reject. The existing design is already agreed; the job is to match it, not improve it.
+
+Flutter project? Read `references/flutter.md` too.
 
 ## Building a screen
 

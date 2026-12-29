@@ -1,6 +1,6 @@
 ---
 name: version-pack
-description: Start a new client version or update pack - collect every detail first, then create the version folder with README, 1notes, 2development and 3release before any code. Use when a client sends a new batch of changes, a new version starts, or the user says "new version", "update pack" or names a version number.
+description: "Use when a client sends a new batch of changes or the user says \"new version\", \"update pack\" or names a version number. Collect every detail, then create the version folder before any code."
 ---
 
 # Version pack

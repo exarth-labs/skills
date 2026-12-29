@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Write a handoff so a teammate or a fresh session can continue the work - state, decisions, what is left, where everything is. Use when the user says handoff, when pausing a long task, when context is about to run out, or when passing work to someone else.
+description: Use when the user says handoff, when pausing a long task, before /compact or when context runs low, or when passing work on. State, decisions, failed attempts and next steps, so anyone can continue.
 ---
 
 # Handoff
@@ -27,6 +27,12 @@ One or two lines, with the issue link.
 - Done: <one line each>
 - In progress: <what, and the exact file or step>
 
+## Tried, did not work
+- <attempt> - <why it failed, with the evidence>
+
+## Not tried yet
+- <idea>
+
 ## Decisions
 - <decision> - <why> (who agreed)
 
@@ -43,6 +49,12 @@ One or two lines, with the issue link.
 ## Read first
 - <paths, links, docs, skills to load>
 ```
+
+## Before `/compact` or a new session
+
+- Good moments: research finished and the plan is written down, a piece of work done, a dead end dropped. Bad moment: halfway through an edit.
+- First write to a file whatever only the chat knows: the plan, decisions, failed attempts, exact names. Files survive; chat detail does not.
+- You can't run `/compact` or `/clear` yourself: say it is a good moment and let the user decide.
 
 ## Rules
 

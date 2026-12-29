@@ -1,6 +1,6 @@
 ---
 name: design-first
-description: Write a design note and get a yes before coding risky work - money, balances, ledgers, billing, auth, permissions, sessions, data models, integrations, or anything hard to undo. Use when a change touches those areas, when choosing between approaches, or when the user asks for a plan, ERD or architecture.
+description: Use before coding risky work - money, ledgers, billing, auth, permissions, sessions, data models, integrations, anything hard to undo - or when asked for a plan, ERD, architecture or a choice between approaches. Write a design note and get a yes first.
 ---
 
 # Design first

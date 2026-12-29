@@ -1,6 +1,6 @@
 ---
 name: release-report
-description: Write the release report (HTML to PDF) for a shipped version - what changed, what to check before going live, what is still open. Use when asked for a release report, version report, or a PDF summary of a release.
+description: Use when asked for a release report, version report or PDF summary of a release - what changed, what to check before going live, what is still open.
 ---
 
 # Release report

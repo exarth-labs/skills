@@ -1,6 +1,6 @@
 ---
 name: live-data-safety
-description: Rules for touching production - live databases, live servers, client portals and real client files. Read-only by default, proof for every claim, nothing downloaded or changed without a yes. Use when a task involves a live or production system, a client's live portal, real client data, or answering questions from live data.
+description: Use when a task touches a live or production system, database or server, a client's portal, real client data, or a question answered from live data. Read-only by default, nothing changed without a yes.
 ---
 
 # Live data safety

@@ -1,6 +1,6 @@
 ---
 name: idea-shaping
-description: Turn a rough idea, feature wish or product direction into a one-page decision - the real problem, a few options, hidden assumptions, the smallest useful version and what we will not do. Use when an idea is still vague, when asked to brainstorm, refine, stress-test or "think through" something before planning.
+description: "Use when an idea, feature wish or product direction is still vague, or when asked to brainstorm, refine, stress-test or \"think through\" something before planning. Ends in a one-page decision."
 ---
 
 # Idea shaping
