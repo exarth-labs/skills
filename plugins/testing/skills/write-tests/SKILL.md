@@ -1,6 +1,6 @@
 ---
 name: write-tests
-description: Write and run tests the team way in any stack (pytest/Django, PHPUnit/Pest, RSpec/Minitest, Jest/Vitest, Flutter) - in the project's test layout, covering happy path, edge, failure and permission, with independent expected values, running only the tests for what changed. Use when adding or changing code that needs tests, fixing a bug, or asked to write or run tests.
+description: Use when adding or changing code that needs tests, fixing a bug, or asked to write or run tests, in any stack. Happy path, edge, failure and permission cases, running only the tests for what changed.
 ---
 
 # Tests

@@ -1,6 +1,6 @@
 ---
 name: git-flow
-description: Branches, issues, commit messages and pull requests the team way - Git Flow, TYPE/SCOPE commit subjects with the issue id, commit only when told, only your own paths. Use before any git commit, branch, push, issue or PR.
+description: Use before any git commit, branch, push, issue or PR. The team's branches, TYPE/SCOPE commit subjects with the issue id, commit only when told, only your own paths.
 ---
 
 # Git flow

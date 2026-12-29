@@ -1,6 +1,6 @@
 ---
 name: process-meeting
-description: Turn a client meeting transcript into meeting notes, proposed requirement changes and a client confirmation email. Use when given a transcript from `meetings transcribe` or asked to process a meeting.
+description: Use when given a transcript from `meetings transcribe` or asked to process a client meeting. Produces notes, proposed requirement changes and a confirmation email.
 ---
 
 # Process a client meeting

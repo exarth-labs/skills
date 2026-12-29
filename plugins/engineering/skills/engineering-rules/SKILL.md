@@ -1,6 +1,6 @@
 ---
 name: engineering-rules
-description: The team's full standing rules for approaching a coding task - partner not yes-man, ask instead of guessing, read first, plan big work in slices, stay in scope, and write the smallest complete change by climbing the reuse ladder. Use when planning a multi-step or risky change, when an approach is debated or pushed back on, or when the always-on rules need the full rationale; small day-to-day edits follow the always-on rules.
+description: Use when planning a multi-step or risky change, or when an approach is debated or pushed back on. The full standing rules behind the always-on ones - ask, don't guess; read first; stay in scope; smallest complete change.
 ---
 
 # Engineering rules
@@ -52,6 +52,10 @@ Stop at the first rung that fully works:
 - Change files with the edit tools, never `sed` or scripts, so the user can read the diff. Name each file changed.
 - Every change with logic ships with tests (`exarth-testing:write-tests`); a bug fix gets a test that failed before it.
 - "Done" means it runs, its checks pass, you reviewed your own diff, no open question is hidden. Prove it with `verify-done`.
+
+## Learn from a correction
+
+The user corrects something that will come up again (a helper to use, a rule of the project)? Fix it, then offer one line to keep: the rule and the reason. Save it only after a yes, in the project's `CLAUDE.md` or `docs/`, or the tool's own memory if it is only about this user. Never client data. An old note that is now wrong is corrected, not doubled.
 
 ## Talking
 

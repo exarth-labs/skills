@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request or branch before it is merged or released - read the logic yourself for races, double sends, retries, timeouts, permissions and data safety, and verify every claim against the code. Use when asked to check, review or approve a PR, a branch or a release.
+description: Use when asked to check, review or approve a PR, diff, branch or release. Read the logic for races, double sends, hidden errors, permissions and data safety, and verify every claim against the code.
 ---
 
 # PR review
@@ -19,6 +19,7 @@ Merging cleanly and passing tests is not a review. Read the logic.
 | Correctness | Does it do what the issue asked, for every case in the issue? Off-by-one, timezones, rounding, empty input? |
 | Concurrency | Two requests or two workers at once: double charge, double send, lost update? Is there a lock, unique key or status check inside a transaction? |
 | External calls | Timeout set? Retry safe (idempotent)? What happens on a half-done call? Default settings safe on a fresh server? |
+| Hidden errors | An empty `catch`, a broad `except`, or a failure turned into `[]`, `None` or a default? Follow that value to its callers: can "failed" be read as "nothing there" and then delete, overwrite or show an empty page? |
 | Permissions | Can another user or company reach it? Staff-only really staff-only? |
 | Data | Migrations additive? Migration files committed when they must not be? Effect on existing rows? |
 | Security & PII | Secrets, PII in logs or URLs, `csrf_exempt`, `mark_safe`, inline JS. |

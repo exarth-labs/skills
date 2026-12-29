@@ -17,6 +17,10 @@ Their copyright and permission notices apply to those portions:
   https://github.com/DietrichGebert/ponytail
   (engineering-rules and rules.md: smallest change, reuse ladder)
 
+- affaan-m/ECC - Copyright (c) 2026 Affaan Mustafa - MIT
+  https://github.com/affaan-m/ECC
+  (celery and flutter notes, hidden errors in pr-review and debugging, verify-done config rule, handoff and compacting, untrusted-code AI tool settings and pinning)
+
 Also consulted, ideas only and no text copied. Its README says MIT, Copyright (c) Vinta Software, but no LICENSE file was found (December 2026):
 
 - vintasoftware/django-ai-plugins - https://github.com/vintasoftware/django-ai-plugins

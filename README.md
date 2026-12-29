@@ -50,7 +50,7 @@ flowchart LR
 
 Two layers:
 
-1. **Always on.** `exarth-engineering` adds about 390 tokens of core rules at the start of every session (a `SessionStart` hook that only prints `rules.md`): the diff matches the ask, reuse before writing, never cut security, evidence before "done".
+1. **Always on.** `exarth-engineering` adds about 500 tokens of core rules at the start of every session (a `SessionStart` hook that only prints `rules.md`): the diff matches the ask, reuse before writing, never cut security, evidence before "done".
 2. **On demand.** Every skill is a short checklist (under ~80 lines). Only its one-line description sits in context; the body, and a stack note like `plugins/code/skills/backend/references/laravel.md`, loads only when the task needs it.
 
 A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a skill.
@@ -64,7 +64,7 @@ A project's own `CLAUDE.md`, `AGENTS.md` and `docs/` guides always win over a sk
 | `exarth-requirements` | `process-meeting`, `implement-req`, `req-check`, `version-pack`, `client-text` | Client meeting → requirement → code → check, and what the client reads |
 | `exarth-documentation` | `docs-system`, `release-report` | Where docs go and how to write them |
 | `exarth-architecture` | `design-first`, `diagrams` | Design notes & decision records for risky work, Mermaid diagrams |
-| `exarth-code` | `backend`, `db-migrations`, `performance`, `frontend-ui` | Backend in any framework (Django, FastAPI, Laravel, Rails, Node notes), migrations on live data, measured speed-ups, UI |
+| `exarth-code` | `backend`, `db-migrations`, `performance`, `frontend-ui` | Backend in any framework (Django, FastAPI, Laravel, Rails, Node, background-job notes), migrations on live data, measured speed-ups, UI (with Flutter notes) |
 | `exarth-testing` | `write-tests`, `debugging` | What to test and how much to run; root cause before fix |
 | `exarth-security` | `security-check`, `live-data-safety` | Security in every change, production rules |
 | `exarth-deployment` | `release`, `pr-review`, `review-feedback` | Shipping a version, reviewing before merge, answering review |
@@ -110,10 +110,10 @@ Our own rules, learned on live client systems with real data, then compared skil
 ## FAQ
 
 **Does it save tokens?**
-Not proven yet. Rough fixed cost: ~390 tokens of always-on rules plus ~1,900 for all 27 skill descriptions if every plugin is on; a loaded skill adds ~350–1,350, with the full `engineering-rules` (~1,350) loading on planning and larger changes (`python3 scripts/validate-skills.py` prints these rough, chars/4 estimates). The aim is fewer tokens through behaviour, not a smaller prompt. A first single-run A/B kept the diffs small but used more output tokens with the skills; a repeated benchmark is still to come.
+Not proven yet. Rough fixed cost: ~500 tokens of always-on rules plus ~1,300 for all 27 skill descriptions if every plugin is on; a loaded skill adds ~350–1,400, with the full `engineering-rules` loading on planning and larger changes (`python3 scripts/validate-skills.py` prints these rough, chars/4 estimates). In our seven eval cases the runs with a plugin cost a little more than the runs without: [`docs/evals.md`](docs/evals.md).
 
 **Is it only for Django?**
-No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI/Flask, Laravel, Rails and Node (Express, NestJS, Next.js) that load only for that stack; `db-migrations` covers Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex and Flyway.
+No. Every skill is stack-free. `backend` carries short notes for Django, FastAPI/Flask, Laravel, Rails, Node (Express, NestJS, Next.js) and background jobs, `frontend-ui` one for Flutter; each loads only when needed. `db-migrations` covers Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex and Flyway.
 
 **My project does it differently.**
 Write it in your `CLAUDE.md`, `AGENTS.md` or `docs/`. The project always wins.
@@ -129,7 +129,8 @@ plugins/<area>/.claude-plugin/plugin.json
 plugins/<area>/skills/<skill>/SKILL.md
 plugins/<area>/skills/<skill>/references/*.md   stack notes, loaded on demand
 plugins/engineering/rules.md + hooks/hooks.json  always-on core rules
-scripts/validate-skills.py                        frontmatter, names, references, token sizes
+plugins/<area>/evals/<case>/                     test cases, run with and without the plugin
+scripts/validate-skills.py                        frontmatter, names, references, versions, token sizes
 docs/comparison.md                                what was compared and adopted
 docs/git.md                                       how this repo takes changes
 NOTICE                                            credits for adapted MIT work

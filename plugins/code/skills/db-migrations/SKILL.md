@@ -1,6 +1,6 @@
 ---
 name: db-migrations
-description: Check that a schema change and its migration are safe for a live database with real data (PostgreSQL or MySQL) - locks, downtime, old code still running, effect on existing rows, rollback. Works for Django, Alembic, Laravel, Rails, Prisma, TypeORM, Knex, Flyway. Use whenever a task changes a model or schema, a migration was generated, or someone asks if a migration is safe for production.
+description: Use whenever a model or schema changes, a migration was generated, or someone asks if a migration is safe for production. Checks locks, downtime, existing rows and rollback on PostgreSQL or MySQL, with any migration tool.
 ---
 
 # Database migrations on live data

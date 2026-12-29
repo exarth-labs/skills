@@ -1,7 +1,7 @@
 {
   "name": "exarth-requirements",
   "description": "Client meetings to requirements, version packs, implementing and checking requirements, client-facing text.",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "author": { "name": "Exarth Labs" },
   "license": "MIT"
 }

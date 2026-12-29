@@ -1,6 +1,6 @@
 ---
 name: docs-system
-description: Where a doc goes in the repo and how to write it - the five guides, the dated maintenance folders, short-and-clear style with Extras at the end. Use when writing, moving or updating any doc, plan, investigation, runbook or guide, or setting up docs in a new repo.
+description: Use when writing, moving or updating any doc, plan, investigation, runbook or guide, or setting up docs in a new repo. Where each doc goes and how to write it.
 ---
 
 # Docs system

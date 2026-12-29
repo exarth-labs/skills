@@ -13,7 +13,10 @@ Only the text was read; nothing was installed or run. Stars measure popularity, 
 | `addyosmani/agent-skills` | ~126k | | security-and-hardening, performance-optimization, shipping-and-launch, idea-refine, documentation-and-adrs, planning-and-task-breakdown, code-review-and-quality, frontend-ui-engineering |
 | `anthropics/skills` | ~207k | | skill-creator |
 | `vintasoftware/django-ai-plugins` | ~185 | django-expert | django-safe-migration, django-reviewer |
+| `affaan-m/ECC` | ~331k | context-budget, silent-failure-hunter, django-celery | continuous-learning-v2, verification-loop, strategic-compact, delivery-gate, eval-harness, mcp-dependency-review, flutter-dart-code-review, hooks |
 | `DietrichGebert/ponytail` | ~218k | skills/ponytail/SKILL.md, README | |
+
+ECC was read later, on 29 December 2026, at commit `b5aa19e`: its guides, its main hooks, about 20 skills, and its issues. Not all 329 skills.
 
 ## Where we were already stronger (kept, small polish)
 
@@ -45,10 +48,22 @@ Only the text was read; nothing was installed or run. Stars measure popularity, 
 | Review structure | addyosmani code-review-and-quality | `pr-review`: bolted-on logic, verdict standard |
 | Decision records | addyosmani documentation-and-adrs | `design-first`: short decision record |
 | Plans | addyosmani planning | `engineering-rules`: vertical slices, risky steps early |
+| Background jobs | ECC django-celery | `backend` → `references/celery.md` |
+| Flutter | ECC flutter-dart-code-review | `frontend-ui` → `references/flutter.md` |
+| Errors nobody sees | ECC silent-failure-hunter | `pr-review`, `debugging` |
+| Loosening a check to pass it | ECC config-protection hook | `verify-done` and `rules.md`, as a rule and not a hook |
+| Failed attempts lost between sessions | ECC session files, strategic-compact | `handoff` |
+| AI settings and unpinned MCP servers in a repo | ECC security guide, mcp-dependency-review | `untrusted-code` |
+| Lessons from corrections | ECC continuous-learning | `engineering-rules`: one line, saved only after a yes |
+| Proof that skills help | ECC eval-harness; Claude Code's own `claude plugin eval` | `plugins/<area>/evals/` |
 | UI states & a11y | addyosmani frontend-ui-engineering | `frontend-ui`: loading/empty/error, keyboard, contrast |
 
 ## Deliberately not taken
 
+- ECC's hooks on every tool call: users report 90 to 200 ms per hook process and about 1.6 s per command in an older version, and one gate blocked even `git status` (its issues 4610, 2834, 1427).
+- ECC's background observer: it logs every tool call to disk and runs a second model over it. Claude Code already has its own memory.
+- Its size: 329 skills, 72 agents and 99 commands carry about 33,000 tokens of descriptions by our rough count (4 characters per token). Ours carry about 1,300.
+- A fixed 80% test coverage rule, and tools started through unpinned `npx`.
 - Parallel subagent build pipelines (mattpocock `implement-spec`): costly, and against our one-step-at-a-time rule.
 - Feature-flag rollouts and CI gates: the team deploys by hand; skills don't add CI unless asked.
 - Mandatory test-first for every change: tests ship with each change that has logic; for bugs and risky logic we write the test first.

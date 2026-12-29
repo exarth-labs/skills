@@ -1,6 +1,6 @@
 ---
 name: security-check
-description: Security as part of every change - authorization on every view and query, input validation, no secrets or PII leaks, OWASP checks, external-call timeouts, and the project's pentest harness. Use when building or reviewing any feature, endpoint, form, upload, auth or permission change, or when asked for a security review or pentest.
+description: Use when building or reviewing any feature, endpoint, form, upload, auth or permission change, or when asked for a security review or pentest. Authorization, input validation, secrets and PII, OWASP.
 ---
 
 # Security check

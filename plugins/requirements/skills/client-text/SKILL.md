@@ -1,6 +1,6 @@
 ---
 name: client-text
-description: Write anything a client or stakeholder will read - replies, status notes, questions, confirmation emails, chat messages. Short, plain, forward-ready. Use whenever the text will be sent or forwarded outside the dev team.
+description: Use whenever text will be sent or forwarded to a client or stakeholder - replies, status notes, questions, emails, chat messages. Short, plain, forward-ready.
 ---
 
 # Client-facing text

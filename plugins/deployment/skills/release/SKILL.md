@@ -1,6 +1,6 @@
 ---
 name: release
-description: Ship a version the Git Flow way - version bump, changelog, PR to main, tag, merge back to development, deploy notes. Use when preparing a release or hotfix, tagging a version, writing deploy steps, or when a change adds env vars, server steps or one-time commands.
+description: Use when preparing a release or hotfix, tagging a version, writing deploy steps, or when a change adds env vars, server steps or one-time commands. Version bump, changelog, PR to main, tag, merge back.
 ---
 
 # Release

@@ -1,6 +1,6 @@
 ---
 name: req-check
-description: Check whether the code actually does what the requirements say. Use when asked for project status, "docs vs code", whether a requirement is done, or before a client update or release.
+description: "Use when asked for project status, \"docs vs code\", whether a requirement is done, or before a client update or release. Checks that the code does what the requirements say."
 ---
 
 # Requirements vs code check

@@ -1,6 +1,6 @@
 ---
 name: performance
-description: Make a slow page, query, job or API faster with real numbers - baseline first, fix the measured bottleneck, re-measure, keep or revert. Use when something is slow, when optimising queries or pages, adding indexes or caching, or when asked for performance work.
+description: Use when a page, query, job or API is slow, when adding indexes or caching, or when asked for performance work. Baseline first, fix the measured bottleneck, re-measure, keep or revert.
 ---
 
 # Performance

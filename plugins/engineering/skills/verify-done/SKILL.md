@@ -1,6 +1,6 @@
 ---
 name: verify-done
-description: Evidence before any claim that work is done, fixed, passing or safe. Use right before saying a task is complete, a bug is fixed or tests pass, before asking to commit, before opening a PR, and when trusting another agent's report.
+description: Use before saying work is done, fixed, passing or safe, before asking to commit or opening a PR, when a check is red, and when trusting another agent's report. Evidence before any claim.
 ---
 
 # Verify before "done"
@@ -15,6 +15,10 @@ A claim needs evidence produced in this session. No evidence, no claim.
 4. **Say exactly what it shows**: "12 passed, 0 failed", not "should pass".
 
 If the project says to run tests only when asked, don't run them. Say "tests written, not run" instead of claiming they pass.
+
+## Never move the goalposts
+
+A failing check is fixed in the code. Not by loosening the lint, type or test config, adding an ignore or disable comment, skipping or deleting the test, raising a limit, or `--no-verify`. If the check itself is wrong, say why and ask first.
 
 ## What counts
 

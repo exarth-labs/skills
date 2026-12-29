@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Find the root cause of a bug, failing test, wrong number or slow page before changing any code - build a check that reproduces it, rank hypotheses, test one at a time, then fix with a regression test. Use when something is broken, throws, fails, gives a wrong result or got slower, and before proposing any fix.
+description: Use when something is broken, throws, fails, shows nothing or a wrong result, or got slower, and before proposing any fix. Find the root cause with a check that reproduces it, then fix with a regression test.
 ---
 
 # Debugging
@@ -24,6 +24,7 @@ Live system involved? Read only (`exarth-security:live-data-safety`). Redact sec
 
 - Read the whole error and stack trace. Check what changed recently (`git log`, `git diff`, config, dependencies).
 - Shrink the repro until every remaining part is needed.
+- Nothing in the logs? Look for the place that hides the error: an empty `catch`, a broad `except`, a fallback to `[]` or a default. That is a second bug; report it with the first.
 - Find similar code that works and list every difference.
 
 ## 3. Hypothesise
